@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alfa Başvurusu · Susumerion: Cursed Tower</title>
+<meta name="description" content="Susumerion: Cursed Tower alfa testine başvur.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0d0b12">
+<link rel="icon" href="assets/game-keyart.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/studio-logo.jpg" alt=""><span lang="en">Chaotic Good Studio</span></a>
+    <div class="top-right">
+      <nav class="nav">
+        <a href="./" data-i18n="navHome">Ana sayfa</a>
+        <a href="./#test" data-i18n="navTest">Kapalı Test</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow" data-i18n="eyebrow">Alfa test</p>
+      <h1 class="section-title" data-i18n="title">Alfaya kayıt ol</h1>
+      <p data-i18n="intro">Susumerion: Cursed Tower'ın alfa testine katılmak için formu doldur. Başvuruları tek tek okuyoruz; seçilirsen test erişim kodun e-postana gelir.</p>
+    </div>
+
+    <div class="form-card">
+      <form id="form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="ad" data-i18n="fAd">Ad</label>
+            <input id="ad" name="ad" autocomplete="given-name" maxlength="60" required>
+            <span class="err" data-i18n="eRequired">Bu alan gerekli.</span>
+          </div>
+          <div class="field">
+            <label for="soyad" data-i18n="fSoyad">Soyad</label>
+            <input id="soyad" name="soyad" autocomplete="family-name" maxlength="60" required>
+            <span class="err" data-i18n="eRequired2">Bu alan gerekli.</span>
+          </div>
+          <div class="field">
+            <label for="dogum" data-i18n="fDogum">Doğum tarihi</label>
+            <input id="dogum" name="dogum" type="date" autocomplete="bday" required>
+            <span class="err" data-i18n="eDogum">Geçerli bir tarih gir. Başvuru için en az 13 yaşında olmalısın.</span>
+          </div>
+          <div class="field">
+            <label for="eposta" data-i18n="fEposta">E-posta</label>
+            <input id="eposta" name="eposta" type="email" autocomplete="email" maxlength="120" required>
+            <span class="hint" data-i18n="hEposta">Erişim kodu bu adrese gönderilir.</span>
+            <span class="err" data-i18n="eEposta">Geçerli bir e-posta adresi gir.</span>
+          </div>
+          <div class="field">
+            <label for="steam"><span data-i18n="fSteam">Steam ID</span> <span class="opt" data-i18n="opt1">(isteğe bağlı)</span></label>
+            <input id="steam" name="steam" maxlength="64" data-i18n-ph="phSteam" placeholder="Steam ID ya da profil linki">
+          </div>
+          <div class="field">
+            <label for="epic"><span data-i18n="fEpic">Epic Games ID</span> <span class="opt" data-i18n="opt2">(isteğe bağlı)</span></label>
+            <input id="epic" name="epic" maxlength="64" data-i18n-ph="phEpic" placeholder="Epic kullanıcı adı">
+          </div>
+          <div class="field full">
+            <label for="discord"><span data-i18n="fDiscord">Discord</span> <span class="opt" data-i18n="opt3">(isteğe bağlı)</span></label>
+            <input id="discord" name="discord" maxlength="64" data-i18n-ph="phDiscord" placeholder="Discord kullanıcı adı">
+            <span class="hint" data-i18n="hIds">Steam / Epic bilgisi, alfaya katılanlara ileride oyun içi ödül verebilmemiz için.</span>
+          </div>
+          <div class="field full">
+            <label for="aciklama" data-i18n="fAciklama">Neden katılmak istiyorsun?</label>
+            <textarea id="aciklama" name="aciklama" minlength="20" maxlength="2000" required data-i18n-ph="phAciklama" placeholder="Kendinden biraz bahset: ne tür oyunlar oynarsın, daha önce test yaptın mı, haftada ne kadar oynayabilirsin, bilgisayarının özellikleri (işlemci, ekran kartı, RAM)…"></textarea>
+            <span class="count" id="count">0 / 2000</span>
+            <span class="err" data-i18n="eAciklama">En az 20 karakter yaz.</span>
+          </div>
+          <div class="field full">
+            <label class="consent">
+              <input type="checkbox" id="onay" name="onay" required>
+              <span data-i18n="consent">Bilgilerimin alfa test başvurumun değerlendirilmesi, benimle iletişim kurulması ve test katılımcılarına verilecek ödüller için Chaotic Good Studio tarafından saklanmasını kabul ediyorum. Bilgiler üçüncü kişilerle paylaşılmaz; silinmesini istediğimde silinir.</span>
+            </label>
+            <span class="err" data-i18n="eOnay">Devam etmek için onay vermelisin.</span>
+          </div>
+          <div class="hp" aria-hidden="true">
+            <label for="website">Website</label>
+            <input id="website" name="website" tabindex="-1" autocomplete="off">
+          </div>
+          <div class="field full">
+            <div id="turnstile"></div>
+          </div>
+        </div>
+        <div class="form-foot">
+          <button class="btn btn-primary" type="submit" id="submit" data-i18n="submit">Başvuruyu gönder</button>
+          <a href="./" data-i18n="back">← Ana sayfaya dön</a>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite"></div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <h2 data-i18n="doneTitle">Başvurun alındı</h2>
+        <p data-i18n="doneText">Teşekkürler! Başvurunu okuyup seçilirsen erişim kodunu e-postana göndereceğiz. Spam klasörünü de kontrol etmeyi unutma.</p>
+        <a class="btn btn-ghost" href="./" data-i18n="doneBack">Ana sayfaya dön</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <span lang="en">Chaotic Good Studio</span></span>
+    <a href="./" data-i18n="footHome">Ana sayfa</a>
+  </div>
+</footer>
+
+<script src="assets/alpha-config.js"></script>
+<script src="assets/site.js"></script>
+<script>
+(() => {
+  const EN = {
+    docTitle: "Alpha Sign-up · Susumerion: Cursed Tower",
+    metaDesc: "Apply for the Susumerion: Cursed Tower alpha test.",
+    navHome: "Home", navTest: "Closed Test",
+    eyebrow: "Alpha test", title: "Sign up for the alpha",
+    intro: "Fill in the form to join the Susumerion: Cursed Tower alpha test. We read every application; if you are selected, your test access code arrives by email.",
+    fAd: "First name", fSoyad: "Last name", fDogum: "Date of birth", fEposta: "Email",
+    eRequired: "This field is required.", eRequired2: "This field is required.",
+    eDogum: "Enter a valid date. You must be at least 13 years old to apply.",
+    hEposta: "Your access code will be sent to this address.", eEposta: "Enter a valid email address.",
+    fSteam: "Steam ID", fEpic: "Epic Games ID", fDiscord: "Discord",
+    opt1: "(optional)", opt2: "(optional)", opt3: "(optional)",
+    phSteam: "Steam ID or profile link", phEpic: "Epic username", phDiscord: "Discord username",
+    hIds: "We ask for Steam / Epic so we can give in-game rewards to alpha participants later.",
+    fAciklama: "Why do you want to join?",
+    phAciklama: "Tell us a bit about yourself: what games you play, whether you have tested games before, how much you can play per week, your PC specs (CPU, GPU, RAM)…",
+    eAciklama: "Write at least 20 characters.",
+    consent: "I agree that Chaotic Good Studio stores my information to review my alpha application, contact me and give rewards to test participants. It is not shared with third parties and is deleted when I ask.",
+    eOnay: "You need to agree to continue.",
+    submit: "Send application", back: "← Back to home",
+    doneTitle: "Application received",
+    doneText: "Thank you! We will read your application and, if you are selected, email you an access code. Don't forget to check your spam folder.",
+    doneBack: "Back to home", footHome: "Home",
+    msgSending: "Sending…", msgSoon: "Sign-ups are opening soon. Please check back later.",
+    msgCaptcha: "Please complete the verification below and try again.",
+    msgExists: "An application with this email already exists. We will get back to you.",
+    msgInvalid: "Please check the highlighted fields.",
+    msgError: "Something went wrong. Please try again in a few minutes.",
+    msgNet: "Could not reach the server. Check your connection and try again."
+  };
+  const TRM = {
+    msgSending: "Gönderiliyor…", msgSoon: "Kayıtlar yakında açılıyor. Lütfen daha sonra tekrar bak.",
+    msgCaptcha: "Lütfen aşağıdaki doğrulamayı tamamlayıp tekrar dene.",
+    msgExists: "Bu e-postayla zaten bir başvuru var. Sana döneceğiz.",
+    msgInvalid: "İşaretli alanları kontrol et.",
+    msgError: "Bir sorun oluştu. Birkaç dakika sonra tekrar dene.",
+    msgNet: "Sunucuya ulaşılamadı. Bağlantını kontrol edip tekrar dene."
+  };
+  Site.init(EN);
+  const msg = k => Site.lang === "en" ? EN[k] : TRM[k];
+
+  const cfg = window.ALPHA_CONFIG || {};
+  const form = document.getElementById("form");
+  const statusEl = document.getElementById("status");
+  const submit = document.getElementById("submit");
+  const ta = document.getElementById("aciklama");
+  const count = document.getElementById("count");
+  const ready = !!(cfg.apiUrl && cfg.turnstileSiteKey);
+  let lastStatus = null;
+
+  function show(kind, key) {
+    lastStatus = key ? [kind, key] : null;
+    statusEl.className = "status" + (key ? " show " + kind : "");
+    statusEl.textContent = key ? msg(key) : "";
+  }
+  Site.onLang(() => { if (lastStatus) show(lastStatus[0], lastStatus[1]); renderTurnstile(true); });
+
+  ta.addEventListener("input", () => { count.textContent = ta.value.length + " / 2000"; });
+  form.querySelectorAll("input, textarea").forEach(el => el.addEventListener("input", () => el.closest(".field")?.classList.remove("bad")));
+  document.getElementById("dogum").max = new Date().toISOString().slice(0, 10);
+
+  // Turnstile (Cloudflare bot kontrolü)
+  let tsToken = "", tsWidget = null;
+  function renderTurnstile(reset) {
+    if (!ready || !window.turnstile) return;
+    if (tsWidget !== null) { if (!reset) return; window.turnstile.remove(tsWidget); tsWidget = null; tsToken = ""; }
+    tsWidget = window.turnstile.render("#turnstile", {
+      sitekey: cfg.turnstileSiteKey, theme: "dark", language: Site.lang,
+      callback: t => { tsToken = t; }, "expired-callback": () => { tsToken = ""; }, "error-callback": () => { tsToken = ""; }
+    });
+  }
+  if (ready) {
+    window.onTurnstileLoad = () => renderTurnstile(false);
+    const s = document.createElement("script");
+    s.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad";
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  } else {
+    show("info", "msgSoon");
+  }
+
+  function age(iso) {
+    const d = new Date(iso + "T00:00:00Z");
+    return isNaN(d) ? -1 : (Date.now() - d.getTime()) / (365.2425 * 864e5);
+  }
+  function mark(id, bad) { document.getElementById(id).closest(".field").classList.toggle("bad", bad); return !bad; }
+  function validate(d) {
+    let ok = true;
+    ok = mark("ad", !d.ad) && ok;
+    ok = mark("soyad", !d.soyad) && ok;
+    const a = age(d.dogum);
+    ok = mark("dogum", !(a >= 13 && a <= 100)) && ok;
+    ok = mark("eposta", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.eposta)) && ok;
+    ok = mark("aciklama", d.aciklama.length < 20) && ok;
+    ok = mark("onay", !d.onay) && ok;
+    return ok;
+  }
+
+  form.addEventListener("submit", async e => {
+    e.preventDefault();
+    if (!ready) { show("info", "msgSoon"); return; }
+    if (!tsToken && window.turnstile && tsWidget !== null) tsToken = window.turnstile.getResponse(tsWidget) || "";
+    const v = id => document.getElementById(id).value.trim();
+    const data = {
+      ad: v("ad"), soyad: v("soyad"), dogum: v("dogum"), eposta: v("eposta"),
+      steam: v("steam"), epic: v("epic"), discord: v("discord"), aciklama: v("aciklama"),
+      onay: document.getElementById("onay").checked, website: v("website"),
+      turnstile: tsToken, dil: Site.lang
+    };
+    if (!validate(data)) { show("bad", "msgInvalid"); form.querySelector(".field.bad input, .field.bad textarea")?.focus(); return; }
+    if (!tsToken) { show("bad", "msgCaptcha"); return; }
+
+    submit.disabled = true; show("info", "msgSending");
+    try {
+      const r = await fetch(cfg.apiUrl, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
+      let j = {}; try { j = await r.json(); } catch (_) {}
+      if (r.ok && j.ok) {
+        form.hidden = true; document.getElementById("done").hidden = false;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        return;
+      }
+      if (r.status === 409) show("info", "msgExists");
+      else if (j.error === "captcha") show("bad", "msgCaptcha");
+      else if (j.error === "invalid") { if (j.field) mark(j.field, true); show("bad", "msgInvalid"); }
+      else show("bad", "msgError");
+    } catch (_) {
+      show("bad", "msgNet");
+    }
+    submit.disabled = false;
+    if (window.turnstile && tsWidget !== null) { window.turnstile.reset(tsWidget); tsToken = ""; }
+  });
+})();
+</script>
+</body>
+</html>
