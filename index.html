@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Susumerion: Cursed Tower</title>
+<meta name="description" content="Susumerion: Cursed Tower — Chaotic Good Studio'nun açık dünya aksiyon RPG'si. Mühürler kırıldı, kaos geliyor.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Susumerion: Cursed Tower">
+<meta property="og:description" content="Açık dünya aksiyon RPG. Mühürler kırıldı, kaos geliyor.">
+<meta property="og:image" content="https://chaoticgg.github.io/Susumerion-Cursed-Tower/assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0d0b12">
+<link rel="icon" href="assets/game-keyart.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0b12;
+    --bg-2: #15111d;
+    --panel: #1b1624;
+    --line: #3a2f45;
+    --text: #e9e2d6;
+    --muted: #a99fb3;
+    --gold: #d9a441;
+    --ember: #e8662a;
+    --violet: #8a5cf6;
+    --radius: 14px;
+    --max: 1120px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 18px/1.65 "Spectral", Georgia, serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, video { display: block; max-width: 100%; }
+  a { color: var(--gold); }
+  h1, h2, h3 { font-family: "Cinzel", Georgia, serif; line-height: 1.15; margin: 0; letter-spacing: .02em; }
+  .wrap { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+
+  /* üst çubuk */
+  .top {
+    position: fixed; inset: 0 0 auto 0; z-index: 10;
+    background: linear-gradient(to bottom, rgba(13,11,18,.92), rgba(13,11,18,0));
+    transition: background .3s;
+  }
+  .top.solid { background: rgba(13,11,18,.94); border-bottom: 1px solid var(--line); backdrop-filter: blur(6px); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: "Cinzel", serif; font-weight: 700; font-size: 15px; letter-spacing: .08em; }
+  .brand img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 1px solid var(--line); }
+  .nav { display: flex; gap: 22px; }
+  .nav a { color: var(--muted); text-decoration: none; font-family: "Cinzel", serif; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+  .nav a:hover { color: var(--text); }
+
+  /* giriş */
+  .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; }
+  .hero video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(13,11,18,.92) 0%, rgba(13,11,18,.72) 34%, rgba(13,11,18,.2) 62%, rgba(13,11,18,0) 80%),
+      linear-gradient(to top, var(--bg) 2%, rgba(13,11,18,.4) 30%, rgba(13,11,18,0) 60%, rgba(13,11,18,.55));
+  }
+  @media (max-width: 860px) {
+    .hero::after { background: linear-gradient(to top, var(--bg) 4%, rgba(13,11,18,.82) 45%, rgba(13,11,18,.35) 75%, rgba(13,11,18,.6)); }
+  }
+  .hero-inner { position: relative; z-index: 1; padding: 0 0 72px; }
+  .eyebrow { font-family: "Cinzel", serif; color: var(--gold); letter-spacing: .3em; text-transform: uppercase; font-size: 13px; margin: 0 0 14px; }
+  .hero-inner > * { max-width: 520px; }
+  .hero h1 { font-size: clamp(40px, 6vw, 76px); font-weight: 900; text-shadow: 0 4px 30px rgba(0,0,0,.7); }
+  .hero h1 span { display: block; font-size: .52em; color: var(--ember); font-weight: 700; margin-top: 6px; }
+  .hero p.lead { max-width: 560px; font-size: clamp(18px, 2.2vw, 21px); color: #d8cfe0; margin: 18px 0 28px; text-shadow: 0 2px 12px rgba(0,0,0,.8); }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 999px;
+    font-family: "Cinzel", serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase;
+    text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: transform .15s, background .2s, border-color .2s;
+  }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-primary { background: linear-gradient(135deg, var(--gold), var(--ember)); color: #1a0f06; }
+  .btn-ghost { background: rgba(13,11,18,.5); color: var(--text); border-color: rgba(233,226,214,.35); }
+  .btn-ghost:hover { border-color: var(--gold); }
+  .btn svg { width: 16px; height: 16px; }
+
+  section { padding: 96px 0; }
+  .section-title { font-size: clamp(28px, 4vw, 42px); margin-bottom: 18px; }
+  .section-title::after { content: ""; display: block; width: 64px; height: 2px; margin-top: 14px; background: linear-gradient(90deg, var(--gold), transparent); }
+
+  /* oyun */
+  .game { display: grid; grid-template-columns: 1fr 1.05fr; gap: 56px; align-items: center; }
+  .keyart { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 80px rgba(138,92,246,.18), 0 10px 30px rgba(0,0,0,.6); }
+  .game p { color: var(--muted); margin: 0 0 16px; }
+  .game p.story { color: var(--text); font-size: 20px; font-style: italic; }
+  .pillars { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 14px; }
+  .pillars li { padding: 16px 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; }
+  .pillars strong { font-family: "Cinzel", serif; color: var(--gold); letter-spacing: .05em; display: block; margin-bottom: 2px; }
+  .pillars span { color: var(--muted); font-size: 16px; }
+
+  /* fragman */
+  .trailer { background: var(--bg-2); border-block: 1px solid var(--line); }
+  .player { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: #000; aspect-ratio: 16 / 9; }
+  .player video { width: 100%; height: 100%; }
+
+  /* kapalı test */
+  .test-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 40px; align-items: start; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 14px; }
+  .steps li { counter-increment: s; position: relative; padding: 4px 0 4px 52px; color: var(--muted); }
+  .steps li strong { color: var(--text); }
+  .steps li::before {
+    content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px; border-radius: 50%;
+    display: grid; place-items: center; font-family: "Cinzel", serif; font-weight: 700; color: var(--gold);
+    border: 1px solid var(--gold); background: rgba(217,164,65,.08);
+  }
+  .download {
+    padding: 28px; border-radius: var(--radius); background: linear-gradient(160deg, #221a2e, var(--panel));
+    border: 1px solid var(--line);
+  }
+  .download h3 { font-size: 22px; margin-bottom: 6px; }
+  .download .meta { color: var(--muted); font-size: 15px; margin: 0 0 20px; }
+  .download .btn { width: 100%; justify-content: center; }
+  .note { margin-top: 18px; font-size: 15px; color: var(--muted); border-left: 2px solid var(--violet); padding-left: 12px; }
+
+  /* stüdyo */
+  .studio { display: grid; grid-template-columns: 260px 1fr; gap: 48px; align-items: center; }
+  .studio img { border-radius: var(--radius); border: 1px solid var(--line); }
+  .studio p { color: var(--muted); margin: 0; }
+
+  footer { padding: 36px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+  @media (max-width: 860px) {
+    .nav { display: none; }
+    .game, .test-grid, .studio { grid-template-columns: 1fr; gap: 32px; }
+    .studio img { max-width: 220px; }
+    section { padding: 72px 0; }
+    .hero-inner { padding-bottom: 48px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/studio-logo.jpg" alt=""><span lang="en">Chaotic Good Studio</span></a>
+    <nav class="nav">
+      <a href="#oyun">Oyun</a>
+      <a href="#fragman">Fragman</a>
+      <a href="#test">Kapalı Test</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-label="Giriş">
+    <video id="heroVideo" src="assets/trailer.mp4" poster="assets/og-image.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    <div class="wrap hero-inner">
+      <p class="eyebrow">Açık dünya aksiyon RPG</p>
+      <h1 lang="en">Susumerion<span>Cursed Tower</span></h1>
+      <p class="lead">Kuleyi zapt eden mühürler bir bir kırılıyor. Lanet uyandı, kaos dünyaya taşıyor.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#fragman">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>Fragmanı izle
+        </a>
+        <a class="btn btn-ghost" href="#test">Kapalı teste katıl</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="oyun">
+    <div class="wrap game">
+      <div class="keyart"><img src="assets/game-keyart.jpg" alt="Susumerion: Cursed Tower kapak görseli: lanetli kule ve üç kahraman" width="640" height="640" loading="lazy"></div>
+      <div>
+        <h2 class="section-title">Lanetli kule uyandı</h2>
+        <p class="story">Çağlar boyu mühürlerle zapt edilen kule yeniden nefes alıyor.</p>
+        <p>Susumerion'un dört bir yanına yayılan kaosun kaynağına ulaşmak için yoldaşlarını topla, açık dünyayı keşfet ve kuleye tırman.</p>
+        <ul class="pillars">
+          <li><strong>Açık dünya</strong><span>Köyler, yollar ve tehlikelerle dolu, keşfedilmeyi bekleyen bir diyar.</span></li>
+          <li><strong>Aksiyon savaşları</strong><span>Lanetin yarattıklarına karşı gerçek zamanlı çatışmalar.</span></li>
+          <li><strong>Yoldaşlar</strong><span>Farklı halklardan kahramanlarla yol al, birlikte güçlen.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="fragman" class="trailer">
+    <div class="wrap">
+      <h2 class="section-title">Fragman</h2>
+      <div class="player">
+        <video src="assets/trailer.mp4" poster="assets/og-image.jpg" controls playsinline preload="none"></video>
+      </div>
+    </div>
+  </section>
+
+  <section id="test">
+    <div class="wrap test-grid">
+      <div>
+        <h2 class="section-title">Kapalı test</h2>
+        <p style="color:var(--muted);margin:0">Oyun şu an kapalı test aşamasında. Test ekibindeysen oyunu launcher ile indirip güncel tutabilirsin; test kayıtların ekibe kendiliğinden ulaşır.</p>
+        <ol class="steps">
+          <li><strong>Launcher'ı indir</strong> ve çalıştır. Kurulum gerekmez.</li>
+          <li><strong>Test erişim kodunu</strong> gir. Kodu ekipten alırsın; launcher onu bilgisayarında şifreli saklar.</li>
+          <li><strong>İndir ve oyna.</strong> Yeni sürüm çıktığında launcher kendisi günceller.</li>
+        </ol>
+      </div>
+      <aside class="download">
+        <h3>Test Launcher</h3>
+        <p class="meta">Windows 10 / 11 · 64 bit · tek dosya</p>
+        <a class="btn btn-primary" href="https://github.com/chaoticgg/Susumerion-Cursed-Tower/releases/latest/download/CursedTowerLauncher.exe">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Launcher'ı indir
+        </a>
+        <p class="note">Windows "bilgisayarınızı korudu" uyarısı gösterirse <strong>Ek bilgi → Yine de çalıştır</strong> de. Launcher henüz imzalı değil.</p>
+        <p class="note">Tüm sürümler: <a href="https://github.com/chaoticgg/Susumerion-Cursed-Tower/releases">GitHub Releases</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="studyo" style="padding-top:0">
+    <div class="wrap studio">
+      <img src="assets/studio-logo.jpg" alt="Chaotic Good Studio logosu" width="540" height="640" loading="lazy">
+      <div>
+        <h2 class="section-title" lang="en">Chaotic Good Studio</h2>
+        <p>Susumerion: Cursed Tower'ı geliştiren bağımsız stüdyo.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <span lang="en">Chaotic Good Studio</span></span>
+    <a href="#top">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+  const top = document.getElementById("top");
+  const onScroll = () => top.classList.toggle("solid", window.scrollY > 40);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  // Hareketi azalt tercihinde arka plan videosu oynamaz.
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const v = document.getElementById("heroVideo");
+    v.removeAttribute("autoplay"); v.pause();
+  }
+</script>
+</body>
+</html>
