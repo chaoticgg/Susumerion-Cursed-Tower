@@ -10,6 +10,9 @@ window.SITE_DATA = {
 
   UPDATES: [
     { date: "2026-12-09",
+      tr: "Testçilerimizin son kayıtlarını inceledik. Dünyaya girişi yeniden hızlandıran ve şehirlerin çevresini güvenli kılan bir düzeltme sürümü 14 Aralık'ta geliyor. Yol haritamız da netleşti: 2028 baharına kadar her sürüm ve hedef tarihi burada.",
+      en: "We went through our testers' latest logs. A fix build arrives on December 14, making world entry fast again and keeping city outskirts safe. Our roadmap is set, too: every build and its target date through spring 2028 is right here." },
+    { date: "2026-12-09",
       tr: "Yol haritası ve wiki açıldı. Gelecek özellikler ve hedef tarihleri artık burada.",
       en: "Roadmap and wiki are live. Upcoming features and their target dates are now listed here." }
   ],
@@ -17,12 +20,13 @@ window.SITE_DATA = {
   // Kilometre taşları. build: test sürümünün testçilere çıkacağı hedef gün.
   ROADMAP: [
     { id: "m0", status: "dev", start: "2026-12-10", build: "2026-12-21",
-      tr: { t: "Cilalı bir alfa", d: "Bugünkü sürümü daha sağlam ve daha keyifli hâle getiriyoruz: özel yerler ve diriltici, zindanlarda ve Kule'de yenilenen odalar, kırılabilen duvarlar, daha canlı büyük şehirler.",
-            test: ["Özel yerleri bul ve diriltici hizmetini dene", "Zindan ve Kule odalarında dolaş, duvarları kır", "Büyük şehirlerde gez, açılış süresine dikkat et"] },
-      en: { t: "A polished alpha", d: "We're making today's build sturdier and more fun: special places and the reviver, refreshed dungeon and Tower rooms, breakable walls, livelier large cities.",
-            test: ["Find special places and try the reviver", "Explore dungeon and Tower rooms, break the walls", "Walk around large cities, note the loading time"] },
+      tr: { t: "Cilalı bir alfa", d: "Bugünkü sürümü daha sağlam ve daha keyifli hâle getiriyoruz: dünyaya çok daha hızlı giriş, güvenli şehir çevreleri, özel yerler ve diriltici, zindanlarda ve Kule'de yenilenen odalar, kırılabilen duvarlar, daha canlı büyük şehirler.",
+            test: ["Yeni dünyaya ve kayıtlı oyununa gir, ne kadar sürdüğüne bak", "Şehrin dışına çık: yaratıklar ne kadar uzakta?", "Özel yerleri bul ve diriltici hizmetini dene", "Zindan ve Kule odalarında dolaş, duvarları kır", "Büyük şehirlerde gez, açılış süresine dikkat et"] },
+      en: { t: "A polished alpha", d: "We're making today's build sturdier and more fun: much faster world entry, safe city outskirts, special places and the reviver, refreshed dungeon and Tower rooms, breakable walls, livelier large cities.",
+            test: ["Enter a new world and your saved game, see how long it takes", "Step outside a city: how far away are the monsters?", "Find special places and try the reviver", "Explore dungeon and Tower rooms, break the walls", "Walk around large cities, note the loading time"] },
       days: [
-        ["2026-12-14", "Özel yerler ve diriltici", "Special places and the reviver"],
+        ["2026-12-14", "Düzeltme sürümü: dünyaya hızlı giriş, güvenli şehir çevreleri", "Fix build: fast world entry, safe city outskirts"],
+        ["2026-12-15", "Özel yerler ve diriltici", "Special places and the reviver"],
         ["2026-12-16", "Zindanlar ve Kule", "Dungeons and the Tower"],
         ["2026-12-17", "Yetenekler ve büyük şehirler", "Skills and large cities"],
         ["2026-12-21", "Test sürümü yayında", "Test build released"] ] },
@@ -108,9 +112,9 @@ window.SITE_DATA = {
 
     { id: "test", group: "basla", status: "live",
       tr: { t: "Testçi rehberi", s: "Launcher, test sürümleri, kayıt gönderme.",
-            body: "<h3>Başlarken</h3><ol><li>Ana sayfadan <strong>Test Launcher</strong>'ı indir ve çalıştır.</li><li>Ekipten aldığın <strong>test erişim kodunu</strong> gir.</li><li>Launcher oyunu indirir ve yeni sürüm çıktığında kendisi günceller.</li></ol><h3>Test sürümleri ne zaman çıkar?</h3><p>Yeni özellikler test sürümleriyle gelir. Çıkış günleri <a href=\"yol-haritasi.html\">yol haritasında</a>. Her sürümün satırında <strong>“Bu sürümde ne denemeli”</strong> listesi vardır; önce onlara bak.</p><h3>Hata bildirmek</h3><ul><li>Oyunda bir sorun gördüğün anda <strong>F8</strong>'e bas ve kısa bir not yaz. O anın kaydı işaretlenir.</li><li>Oyun kapanınca kayıtlar ekibe kendiliğinden gönderilir; oyun çökerse launcher sorar.</li><li>Ekran görüntüsü ve “ne yapıyordum” notu en çok işe yarayan bilgidir.</li></ul><h3>Bilmen gerekenler</h3><ul><li>Alfa sürümleri eksik ve hatalıdır; kayıtlar yeni sürümlerde bozulabilir.</li><li>Tarihler hedeftir; bir tarih değişirse yol haritasında duyururuz.</li><li>Test içeriğini paylaşmadan önce ekibe sor.</li></ul>" },
+            body: "<h3>Başlarken</h3><ol><li>Ana sayfadan <strong>Test Launcher</strong>'ı indir ve çalıştır.</li><li>Ekipten aldığın <strong>test erişim kodunu</strong> gir.</li><li>Launcher oyunu indirir ve yeni sürüm çıktığında kendisi günceller.</li></ol><h3>Test sürümleri ne zaman çıkar?</h3><p>Yeni özellikler test sürümleriyle gelir. Çıkış günleri <a href=\"yol-haritasi.html\">yol haritasında</a>. Her sürümün satırında <strong>“Bu sürümde ne denemeli”</strong> listesi vardır; önce onlara bak.</p><h3>Hata bildirmek</h3><ul><li>Oyunda bir sorun gördüğün anda <strong>F8</strong>'e bas ve kısa bir not yaz. O anın kaydı işaretlenir.</li><li>Oyun kapanınca kayıtlar ekibe kendiliğinden gönderilir; oyun çökerse launcher sorar.</li><li>Ekran görüntüsü ve “ne yapıyordum” notu en çok işe yarayan bilgidir.</li></ul><h3>Kayıtların ne işe yarıyor?</h3><p>Gönderdiğin her kayıt bir sonraki sürümü şekillendiriyor. Son kayıtlar sayesinde dünyaya girişi yavaşlatan bir sorunu bulduk; düzeltmesi 14 Aralık'ta geliyor. Bulduğumuz her sorun ve düzeltme günü yol haritasında.</p><h3>Bilmen gerekenler</h3><ul><li>Alfa sürümleri eksik ve hatalıdır; kayıtlar yeni sürümlerde bozulabilir.</li><li>Tarihler hedeftir; bir tarih değişirse yol haritasında duyururuz.</li><li>Test içeriğini paylaşmadan önce ekibe sor.</li></ul>" },
       en: { t: "Tester guide", s: "Launcher, test builds, sending logs.",
-            body: "<h3>Getting started</h3><ol><li>Download the <strong>Test Launcher</strong> from the home page and run it.</li><li>Enter the <strong>test access code</strong> you got from the team.</li><li>The launcher downloads the game and updates it when a new version is out.</li></ol><h3>When do test builds come out?</h3><p>New features arrive with test builds. Release days are on the <a href=\"yol-haritasi.html\">roadmap</a>. Each build row has a <strong>“What to test in this build”</strong> list; start there.</p><h3>Reporting bugs</h3><ul><li>The moment you see a problem, press <strong>F8</strong> and write a short note. That moment of the log is marked.</li><li>Logs reach the team automatically when the game closes; if the game crashes, the launcher asks.</li><li>A screenshot and a “what I was doing” note help most.</li></ul><h3>Good to know</h3><ul><li>Alpha builds are incomplete and buggy; saves may break in new versions.</li><li>Dates are targets; if one changes, we announce it on the roadmap.</li><li>Ask the team before sharing test content.</li></ul>" } },
+            body: "<h3>Getting started</h3><ol><li>Download the <strong>Test Launcher</strong> from the home page and run it.</li><li>Enter the <strong>test access code</strong> you got from the team.</li><li>The launcher downloads the game and updates it when a new version is out.</li></ol><h3>When do test builds come out?</h3><p>New features arrive with test builds. Release days are on the <a href=\"yol-haritasi.html\">roadmap</a>. Each build row has a <strong>“What to test in this build”</strong> list; start there.</p><h3>Reporting bugs</h3><ul><li>The moment you see a problem, press <strong>F8</strong> and write a short note. That moment of the log is marked.</li><li>Logs reach the team automatically when the game closes; if the game crashes, the launcher asks.</li><li>A screenshot and a “what I was doing” note help most.</li></ul><h3>What do your logs do?</h3><p>Every log you send shapes the next build. Thanks to the latest logs we found an issue that slowed down world entry; the fix arrives on December 14. Every issue we find and its fix date is on the roadmap.</p><h3>Good to know</h3><ul><li>Alpha builds are incomplete and buggy; saves may break in new versions.</li><li>Dates are targets; if one changes, we announce it on the roadmap.</li><li>Ask the team before sharing test content.</li></ul>" } },
 
     { id: "savas", group: "oyun", status: "dev", eta: "2027-01-11",
       tr: { t: "Savaş", s: "Dünyada geçen gerçek zamanlı çatışmalar, yoldaşlar, eylem çubuğu.", body: "" },
@@ -196,6 +200,10 @@ window.SITE_DATA = {
   FEATURES: {
     "m0": {
       "tr": [
+        "Dünyaya çok daha hızlı giriş",
+        "Şehirlerin çevresi güvende: yaratıklar surların dibinde dolaşmıyor",
+        "Ana menü zayıf bilgisayarlarda da akıcı",
+        "Eski bir sürümün kaydını açtığında oyun neyin yenilendiğini söylüyor; karakterin ve eşyaların korunuyor",
         "Özel yerler: gizli tapınaklar, harabeler ve diriltici hizmeti",
         "Zindan ve Kule odalarında yeni düzen, kırılabilen ve kırık kalan duvarlar",
         "Hazine odaları ve oda kapıları",
@@ -203,6 +211,10 @@ window.SITE_DATA = {
         "Yeteneklerde yavaşlatma, hızlandırma, zift ve atılma etkileri"
       ],
       "en": [
+        "Much faster world entry",
+        "Safe city outskirts: monsters no longer prowl right outside the walls",
+        "A smooth main menu even on modest PCs",
+        "Open a save from an older build and the game tells you what was refreshed; your character and items are kept",
         "Special places: hidden shrines, ruins and the reviver service",
         "New layouts for dungeon and Tower rooms, walls that break and stay broken",
         "Treasure rooms and room doors",
