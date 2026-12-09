@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yol haritası · Susumerion: Cursed Tower</title>
-<meta name="description" content="Susumerion: Cursed Tower yol haritası: gelecek özellikler, test sürümlerinin hedef tarihleri ve güncellemeler.">
+<meta name="description" content="Susumerion: Cursed Tower yol haritası: her cumartesi gelen güncellemeler, gelecek özellikler ve hedef tarihleri.">
 <meta name="theme-color" content="#0d0b12">
 <link rel="icon" href="assets/game-keyart.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,28 +36,29 @@
     <div class="page-head">
       <p class="eyebrow" data-i18n="eyebrow">Kapalı alfa</p>
       <h1 class="section-title" data-i18n="title">Yol haritası</h1>
-      <p data-i18n="intro">Susumerion her test sürümüyle büyüyor. Neyin, hangi gün geleceğini burada bulabilirsin; yeni özellikler geldikçe bu sayfa ve <a href="wiki.html">wiki</a> de güncellenir.</p>
+      <p data-i18n="intro">Susumerion her cumartesi biraz daha büyüyor: testçilerimize her hafta yeni bir güncelleme geliyor. Hangi cumartesi neyin geleceğini burada bulabilirsin; yeni özellikler geldikçe bu sayfa ve <a href="wiki.html">wiki</a> de güncellenir.</p>
     </div>
 
     <div class="rm-notice">
-      <p data-i18n="notice"><strong>Tarihler hedeftir.</strong> Bir tarih değişirse yeni tarih ve kısa sebebi burada yazar.</p>
+      <p data-i18n="notice"><strong>Her cumartesi yeni bir güncelleme.</strong> Tarihler hedeftir; bir tarih değişirse yeni tarih ve kısa sebebi burada yazar.</p>
       <p class="muted"><span data-i18n="updatedLbl">Son güncelleme:</span> <span id="updated"></span></p>
     </div>
 
     <section class="rm-block" aria-labelledby="nextH">
-      <h2 id="nextH" data-i18n="nextTitle">Sıradaki test sürümü</h2>
+      <h2 id="nextH" data-i18n="nextTitle">Sıradaki güncelleme</h2>
       <div id="next"></div>
     </section>
 
     <section class="rm-block" aria-labelledby="readyH">
       <h2 id="readyH" data-i18n="readyTitle">Bugün oyunda</h2>
-      <p class="muted" data-i18n="readyText">Bunları alfada şimdiden oynayabilirsin. Hepsi yol boyunca yenilenip büyüyecek; yanında yenilenmiş hâliyle geleceği test sürümünün günü yazıyor.</p>
+      <p class="muted" data-i18n="readyText">Bunları alfada şimdiden oynayabilirsin. Hepsi yol boyunca yenilenip büyüyecek; yanında yeni hâlinin geleceği cumartesi yazıyor.</p>
       <ul class="rm-ready" id="ready"></ul>
     </section>
 
     <section class="rm-block" aria-labelledby="allH">
       <h2 id="allH" data-i18n="allTitle">Yolculuğun tamamı</h2>
-      <p class="muted" data-i18n="testerHint">Testçiler: her sürümde önce “Bu sürümde ne denemeli” listesine göz atın; sorun gördüğün anda oyunda <strong>F8</strong>'e bas.</p>
+      <p class="muted" id="sum"></p>
+      <p class="muted" data-i18n="testerHint">Testçiler: her güncellemede önce “Ne denemeli” listesine göz at; sorun gördüğün anda oyunda <strong>F8</strong>'e bas.</p>
       <ol class="rm-list" id="list"></ol>
     </section>
 
@@ -83,44 +84,62 @@
   const EN = {
     navHome: "Home", navWiki: "Wiki", navRoad: "Roadmap", navTest: "Closed Test",
     eyebrow: "Closed alpha", title: "Roadmap",
-    intro: "Susumerion grows with every test build. Here you can see what is coming and on which day; as new features arrive, this page and the <a href=\"wiki.html\">wiki</a> are updated too.",
-    notice: "<strong>Dates are targets.</strong> If a date changes, the new date and a short reason appear here.",
-    updatedLbl: "Last updated:", nextTitle: "Next test build", allTitle: "The whole journey",
-    testerHint: "Testers: start with the “What to test in this build” list for each release; press <strong>F8</strong> in game the moment you see a problem.",
+    intro: "Susumerion grows a little every Saturday: our testers get a new update each week. Here you can see what arrives on which Saturday; as new features land, this page and the <a href=\"wiki.html\">wiki</a> are updated too.",
+    notice: "<strong>A new update every Saturday.</strong> Dates are targets; if a date changes, the new date and a short reason appear here.",
+    updatedLbl: "Last updated:", nextTitle: "Next update", allTitle: "The whole journey",
+    testerHint: "Testers: check the “What to test” list in each update first; press <strong>F8</strong> in game the moment you see a problem.",
     updTitle: "Updates", readyTitle: "In the game today",
-    readyText: "You can already play these in the alpha. All of them will be renewed and expanded along the way; next to each is the day of the test build that brings its new version.", backTop: "Back to top ↑",
+    readyText: "You can already play these in the alpha. All of them will be renewed and expanded along the way; next to each is the Saturday its new version arrives.", backTop: "Back to top ↑",
     docTitle: "Roadmap · Susumerion: Cursed Tower",
-    metaDesc: "Susumerion: Cursed Tower roadmap: upcoming features, target dates of test builds and updates."
+    metaDesc: "Susumerion: Cursed Tower roadmap: updates every Saturday, upcoming features and their target dates."
   };
-  const T = { tr: { build: "Test sürümü", start: "Başlangıç", tryIt: "Bu sürümde ne denemeli", feat: "Neler geliyor", renew: "Yenileniyor", days: "Gün gün", wiki: "İlgili wiki sayfaları" },
-              en: { build: "Test build", start: "Start", tryIt: "What to test in this build", feat: "What's coming", renew: "Renewed", days: "Day by day", wiki: "Related wiki pages" } };
-  const WIKI_OF = { m1: ["savas"], m2: ["kontroller"], m3: ["gorus", "harita", "olum"], m4: ["ekonomi"], m5: ["siniflar"], m6: ["yetenekler"], m7: ["baslangic"],
-                    m8: ["yerlesim", "ticaret"], m9: ["elementler", "karakter", "ekipman", "yoldaslar"], m10: ["doga", "yeralti", "ay", "kule"], m11: ["zorluk", "profil"] };
+  const T = {
+    tr: { ch: "Bölüm", start: "Başlangıç", big: "Büyük güncelleme", upd: "Güncelleme", feat: "Neler geliyor", tryIt: "Ne denemeli", renew: "Yeni hâli",
+          weeks: n => `Hafta hafta · ${n} güncelleme`, wiki: "İlgili wiki sayfaları", after: "Sonraki cumartesiler", badge: "Bölüm güncellemesi",
+          sum: (c, w, d) => `${c} bölüm · ${w} cumartesi güncellemesi · son hedef ${d}` },
+    en: { ch: "Chapter", start: "Starts", big: "Major update", upd: "Update", feat: "What's coming", tryIt: "What to test", renew: "New version",
+          weeks: n => `Week by week · ${n} updates`, wiki: "Related wiki pages", after: "Following Saturdays", badge: "Chapter update",
+          sum: (c, w, d) => `${c} chapters · ${w} Saturday updates · final target ${d}` } };
 
-  function card(m, open) {
-    const { D, L, esc, fmt, tag } = RM, l = L(), c = m[l], t = T[l];
-    const days = m.days ? `<details${open ? " open" : ""}><summary>${t.days}</summary><table class="rm-days">${
-      m.days.map(d => `<tr><td>${fmt(d[0], true)}</td><td>${esc(l === "en" ? d[2] : d[1])}</td></tr>`).join("")}</table></details>` : "";
-    const wl = (WIKI_OF[m.id] || []).map(id => { const w = D.WIKI.find(x => x.id === id); return `<a href="wiki.html#${id}">${esc(w[l].t)}</a>`; }).join(" · ");
-    return `<article class="rm-card${m.status === "done" ? " is-done" : ""}">
-      <header><h3>${esc(c.t)}</h3>${tag(m.status)}</header>
-      <p class="rm-dates"><span>${t.start}: ${fmt(m.start)}</span><strong>${t.build}: ${fmt(m.build, true)}</strong></p>
-      ${m.note ? `<p class="rm-note">${esc(m.note[l] || m.note)}</p>` : ""}
-      <p>${esc(c.d)}</p>
-      ${D.FEATURES && D.FEATURES[m.id] ? `<h4>${t.feat}</h4><ul class="rm-feat">${D.FEATURES[m.id][l].map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-      <h4>${t.tryIt}</h4><ul>${c.test.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-      ${days}
+  const items = a => a.map(x => `<li>${RM.esc(x)}</li>`).join("");
+  function week(w, l, t, big) {
+    const { esc, fmt, tag } = RM, st = RM.weekStatus(w);
+    return `<li class="rm-week${st === "done" ? " is-done" : ""}${st === "dev" ? " is-now" : ""}">
+      <div class="rm-wk-head"><time>${fmt(w.date, true)}</time><strong>${esc(w[l].t)}</strong>${big ? `<span class="rm-big">${t.badge}</span>` : ""}${st !== "planned" ? tag(st) : ""}</div>
+      <ul>${items(RM.weekItems(w, l))}</ul>
+      <p class="rm-try"><span>${t.tryIt}:</span> ${w[l].x.map(esc).join(" · ")}</p>
+    </li>`;
+  }
+  function chCard(c, l, t) {
+    const { D, esc, fmt, tag } = RM, ws = RM.weeksOf(c), st = RM.chStatus(c), last = ws[ws.length - 1];
+    const wl = c.wiki.map(id => D.WIKI.find(x => x.id === id)).filter(Boolean).map(x => `<a href="wiki.html#${x.id}">${esc(x[l].t)}</a>`).join(" · ");
+    return `<article class="rm-card${st === "done" ? " is-done" : ""}" id="${c.id}">
+      <header><h3><span class="rm-chno">${t.ch} ${RM.chNo(c)}</span>${esc(c[l].t)}</h3>${tag(st)}</header>
+      <p class="rm-dates"><span>${t.start}: ${fmt(c.start)}</span><strong>${t.big}: ${fmt(c.build, true)}</strong></p>
+      <p>${esc(c[l].d)}</p>
+      <details${st === "dev" ? " open" : ""}><summary>${t.weeks(ws.length)}</summary><ol class="rm-weeks">${ws.map(w => week(w, l, t, w === last)).join("")}</ol></details>
       ${wl ? `<p class="rm-wiki">${t.wiki}: ${wl}</p>` : ""}
     </article>`;
   }
+  function nextCard(l, t) {
+    const { D, esc, fmt, tag } = RM, w = RM.nextWeek(), c = RM.chapter(w.c), ws = RM.weeksOf(c);
+    const k = D.WEEKS.indexOf(w), after = D.WEEKS.slice(k + 1, k + 4);
+    return `<article class="rm-card rm-next">
+      <header><h3>${esc(w[l].t)}</h3>${tag(RM.weekStatus(w))}</header>
+      <p class="rm-dates"><strong>${t.upd}: ${fmt(w.date, true)}</strong><span><a href="#${c.id}">${t.ch} ${RM.chNo(c)} · ${esc(c[l].t)}</a></span>${w === ws[ws.length - 1] ? `<span class="rm-big">${t.badge}</span>` : ""}</p>
+      <h4>${t.feat}</h4><ul>${items(RM.weekItems(w, l))}</ul>
+      <h4>${t.tryIt}</h4><ul>${items(w[l].x)}</ul>
+      ${after.length ? `<h4>${t.after}</h4><ul class="rm-after">${after.map(a => `<li><time>${fmt(a.date)}</time>${esc(a[l].t)}</li>`).join("")}</ul>` : ""}
+    </article>`;
+  }
   function render() {
-    const { D, L, esc, fmt, next } = RM;
+    const { D, L, esc, fmt } = RM, l = L(), t = T[l];
     document.getElementById("updated").textContent = fmt(D.updated);
-    document.getElementById("next").innerHTML = card(next(), true);
-    document.getElementById("list").innerHTML = D.ROADMAP.map(m => `<li>${card(m, false)}</li>`).join("");
-    const tt = T[L()];
-    document.getElementById("ready").innerHTML = D.READY.map(x => `<li><span>${esc(x[L()])}</span><em>${tt.renew}: ${fmt(x.date)}</em></li>`).join("");
-    document.getElementById("updates").innerHTML = D.UPDATES.map(u => `<li><time>${fmt(u.date)}</time> ${esc(u[L()])}</li>`).join("");
+    document.getElementById("next").innerHTML = nextCard(l, t);
+    document.getElementById("sum").textContent = t.sum(D.ROADMAP.length, D.WEEKS.length, fmt(D.WEEKS[D.WEEKS.length - 1].date));
+    document.getElementById("list").innerHTML = D.ROADMAP.map(c => `<li>${chCard(c, l, t)}</li>`).join("");
+    document.getElementById("ready").innerHTML = D.READY.map(x => `<li><span>${esc(x[l])}</span><em>${t.renew}: ${fmt(x.date)}</em></li>`).join("");
+    document.getElementById("updates").innerHTML = D.UPDATES.map(u => `<li><time>${fmt(u.date)}</time> ${esc(u[l])}</li>`).join("");
   }
   Site.init(EN);
   Site.onLang(render);

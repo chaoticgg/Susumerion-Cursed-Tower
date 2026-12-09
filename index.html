@@ -84,13 +84,13 @@
     <div class="wrap road-grid">
       <div>
         <h2 class="section-title" data-i18n="roadTitle">Sırada ne var?</h2>
-        <p class="muted" data-i18n="roadText">Susumerion her test sürümüyle büyüyor. Neyin ne zaman geleceğini yol haritasında, dünyanın ayrıntılarını wikide bulabilirsin.</p>
+        <p class="muted" data-i18n="roadText">Susumerion her cumartesi biraz daha büyüyor: testçilerimize her hafta yeni bir güncelleme geliyor. Hangi cumartesi neyin geleceğini yol haritasında, dünyanın ayrıntılarını wikide bulabilirsin.</p>
         <div id="roadNext"></div>
       </div>
       <div class="road-links">
-        <a class="card" href="yol-haritasi.html"><strong data-i18n="rl1t">Yol haritası</strong><span data-i18n="rl1">Gelecek özellikler, test sürümü günleri, haberler.</span></a>
+        <a class="card" href="yol-haritasi.html"><strong data-i18n="rl1t">Yol haritası</strong><span data-i18n="rl1">Her cumartesi gelen güncellemeler, gelecek özellikler, haberler.</span></a>
         <a class="card" href="wiki.html"><strong data-i18n="rl2t">Wiki</strong><span data-i18n="rl2">Susumerion dünyası ve oyunun sistemleri.</span></a>
-        <a class="card" href="wiki.html#test"><strong data-i18n="rl3t">Testçi rehberi</strong><span data-i18n="rl3">Launcher, F8 ile hata bildirme, her sürümde ne denenmeli.</span></a>
+        <a class="card" href="wiki.html#test"><strong data-i18n="rl3t">Testçi rehberi</strong><span data-i18n="rl3">Launcher, F8 ile hata bildirme, her güncellemede ne denenmeli.</span></a>
       </div>
     </div>
   </section>
@@ -117,7 +117,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-i18n="dlBtn">Launcher'ı indir</span>
         </a>
         <p class="note" data-i18n="dlNote">Windows "bilgisayarınızı korudu" uyarısı gösterirse <strong>Ek bilgi → Yine de çalıştır</strong> de. Launcher henüz imzalı değil.</p>
-        <p class="note" data-i18n="dlGuide">Yeni misin? <a href="wiki.html#test">Testçi rehberini</a> oku; sıradaki test sürümünün günü <a href="yol-haritasi.html">yol haritasında</a>.</p>
+        <p class="note" data-i18n="dlGuide">Yeni misin? <a href="wiki.html#test">Testçi rehberini</a> oku; her cumartesi neyin geleceği <a href="yol-haritasi.html">yol haritasında</a>.</p>
         <p class="note"><span data-i18n="dlAll">Tüm sürümler:</span> <a href="https://github.com/chaoticgg/Susumerion-Cursed-Tower/releases">GitHub Releases</a></p>
       </aside>
     </div>
@@ -151,11 +151,11 @@
     navGame: "Game", navTrailer: "Trailer", navTest: "Closed Test", navRoad: "Roadmap", navWiki: "Wiki",
     ctaRoad: "Roadmap",
     roadTitle: "What's next?",
-    roadText: "Susumerion grows with every test build. Find what is coming and when on the roadmap, and the details of the world in the wiki.",
-    rl1t: "Roadmap", rl1: "Upcoming features, test build days, news.",
+    roadText: "Susumerion grows a little every Saturday: our testers get a new update each week. Find what arrives on which Saturday on the roadmap, and the details of the world in the wiki.",
+    rl1t: "Roadmap", rl1: "Updates every Saturday, upcoming features, news.",
     rl2t: "Wiki", rl2: "The world of Susumerion and how the game works.",
-    rl3t: "Tester guide", rl3: "Launcher, reporting bugs with F8, what to test in each build.",
-    dlGuide: "New here? Read the <a href=\"wiki.html#test\">tester guide</a>; the next test build's day is on the <a href=\"yol-haritasi.html\">roadmap</a>.",
+    rl3t: "Tester guide", rl3: "Launcher, reporting bugs with F8, what to test in each update.",
+    dlGuide: "New here? Read the <a href=\"wiki.html#test\">tester guide</a>; what arrives each Saturday is on the <a href=\"yol-haritasi.html\">roadmap</a>.",
     eyebrow: "Open world action RPG",
     lead: "The seals binding the tower are breaking one by one. The curse has awakened, and chaos is spilling into the world.",
     ctaTrailer: "Watch the trailer", ctaTest: "Sign up for the alpha",
@@ -186,9 +186,11 @@
   Site.init(EN);
   // Sıradaki kilometre taşı kutusu (veri: yol-haritasi-data.js).
   const nextBox = () => {
-    const m = RM.next(), l = RM.L(), c = m[l];
-    document.getElementById("roadNext").innerHTML = `<article class="rm-card"><header><h3>${RM.esc(c.t)}</h3>${RM.tag(m.status)}</header>
-      <p class="rm-dates"><strong>${l === "en" ? "Test build" : "Test sürümü"}: ${RM.fmt(m.build, true)}</strong></p><p>${RM.esc(c.d)}</p></article>`;
+    const w = RM.nextWeek(), c = RM.chapter(w.c), l = RM.L(), en = l === "en";
+    document.getElementById("roadNext").innerHTML = `<article class="rm-card rm-next"><header><h3>${RM.esc(w[l].t)}</h3>${RM.tag(RM.weekStatus(w))}</header>
+      <p class="rm-dates"><strong>${en ? "Next update" : "Sıradaki güncelleme"}: ${RM.fmt(w.date, true)}</strong><span>${en ? "Chapter" : "Bölüm"} ${RM.chNo(c)} · ${RM.esc(c[l].t)}</span></p>
+      <ul>${RM.weekItems(w, l).slice(0, 4).map(x => `<li>${RM.esc(x)}</li>`).join("")}</ul>
+      <p><a href="yol-haritasi.html">${en ? "See every Saturday on the roadmap →" : "Bütün cumartesiler yol haritasında →"}</a></p></article>`;
   };
   Site.onLang(nextBox); nextBox();
   // Hareketi azalt tercihinde arka plan videosu oynamaz.

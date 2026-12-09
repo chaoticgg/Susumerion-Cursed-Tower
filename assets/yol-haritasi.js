@@ -9,9 +9,19 @@
       long ? { day: "numeric", month: "long", year: "numeric", weekday: "short" } : { day: "numeric", month: "short", year: "numeric" });
   }
   const tag = st => `<span class="tag tag-${st}">${esc(D.STATUS[st][L()])}</span>`;
-  /** Bugünden sonraki ilk tamamlanmamış kilometre taşı. */
-  function next() {
-    return D.ROADMAP.find(m => m.status !== "done") || D.ROADMAP[D.ROADMAP.length - 1];
+  /** Sıradaki cumartesi güncellemesi: henüz çıkmamış ilk hafta. */
+  const nextWeek = () => D.WEEKS.find(w => !w.done) || D.WEEKS[D.WEEKS.length - 1];
+  const weekStatus = w => w.done ? "done" : (w === nextWeek() ? "dev" : "planned");
+  const chapter = id => D.ROADMAP.find(c => c.id === id);
+  const weeksOf = c => D.WEEKS.filter(w => w.c === c.id);
+  const chNo = c => D.ROADMAP.indexOf(c) + 1;
+  /** Bölüm durumu haftalardan: hepsi çıktıysa tamamlandı, sıradaki hafta içindeyse geliştiriliyor. */
+  function chStatus(c) {
+    const ws = weeksOf(c);
+    return ws.every(w => w.done) ? "done" : ws.some(w => weekStatus(w) === "dev") ? "dev" : "planned";
   }
-  window.RM = { D, L, esc, fmt, tag, next };
+  /** Haftanın maddeleri; ilk hafta dışında testçi dönüşlerinden gelen düzeltmeler de eklenir. */
+  const weekItems = (w, l) => D.WEEKS.indexOf(w) > 0 ? w[l].i.concat(D.FIX[l]) : w[l].i.slice();
+  const next = () => chapter(nextWeek().c);
+  window.RM = { D, L, esc, fmt, tag, next, nextWeek, weekStatus, chapter, weeksOf, chNo, chStatus, weekItems };
 })();
