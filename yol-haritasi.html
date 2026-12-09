@@ -49,6 +49,12 @@
       <div id="next"></div>
     </section>
 
+    <section class="rm-block" aria-labelledby="readyH">
+      <h2 id="readyH" data-i18n="readyTitle">Bugün oyunda</h2>
+      <p class="muted" data-i18n="readyText">Bunları alfada şimdiden oynayabilirsin. Hepsi yol boyunca yenilenip büyüyecek; yanında yenilenmiş hâliyle geleceği test sürümünün günü yazıyor.</p>
+      <ul class="rm-ready" id="ready"></ul>
+    </section>
+
     <section class="rm-block" aria-labelledby="allH">
       <h2 id="allH" data-i18n="allTitle">Yolculuğun tamamı</h2>
       <p class="muted" data-i18n="testerHint">Testçiler: her sürümde önce “Bu sürümde ne denemeli” listesine göz atın; sorun gördüğün anda oyunda <strong>F8</strong>'e bas.</p>
@@ -81,12 +87,13 @@
     notice: "<strong>Dates are targets.</strong> If a date changes, the new date and a short reason appear here.",
     updatedLbl: "Last updated:", nextTitle: "Next test build", allTitle: "The whole journey",
     testerHint: "Testers: start with the “What to test in this build” list for each release; press <strong>F8</strong> in game the moment you see a problem.",
-    updTitle: "Updates", backTop: "Back to top ↑",
+    updTitle: "Updates", readyTitle: "In the game today",
+    readyText: "You can already play these in the alpha. All of them will be renewed and expanded along the way; next to each is the day of the test build that brings its new version.", backTop: "Back to top ↑",
     docTitle: "Roadmap · Susumerion: Cursed Tower",
     metaDesc: "Susumerion: Cursed Tower roadmap: upcoming features, target dates of test builds and updates."
   };
-  const T = { tr: { build: "Test sürümü", start: "Başlangıç", tryIt: "Bu sürümde ne denemeli", days: "Gün gün", wiki: "İlgili wiki sayfaları" },
-              en: { build: "Test build", start: "Start", tryIt: "What to test in this build", days: "Day by day", wiki: "Related wiki pages" } };
+  const T = { tr: { build: "Test sürümü", start: "Başlangıç", tryIt: "Bu sürümde ne denemeli", feat: "Neler geliyor", renew: "Yenileniyor", days: "Gün gün", wiki: "İlgili wiki sayfaları" },
+              en: { build: "Test build", start: "Start", tryIt: "What to test in this build", feat: "What's coming", renew: "Renewed", days: "Day by day", wiki: "Related wiki pages" } };
   const WIKI_OF = { m1: ["savas"], m2: ["kontroller"], m3: ["gorus", "harita", "olum"], m4: ["ekonomi"], m5: ["siniflar"], m6: ["yetenekler"], m7: ["baslangic"],
                     m8: ["yerlesim", "ticaret"], m9: ["elementler", "karakter", "ekipman", "yoldaslar"], m10: ["doga", "yeralti", "ay", "kule"], m11: ["zorluk", "profil"] };
 
@@ -100,6 +107,7 @@
       <p class="rm-dates"><span>${t.start}: ${fmt(m.start)}</span><strong>${t.build}: ${fmt(m.build, true)}</strong></p>
       ${m.note ? `<p class="rm-note">${esc(m.note[l] || m.note)}</p>` : ""}
       <p>${esc(c.d)}</p>
+      ${D.FEATURES && D.FEATURES[m.id] ? `<h4>${t.feat}</h4><ul class="rm-feat">${D.FEATURES[m.id][l].map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
       <h4>${t.tryIt}</h4><ul>${c.test.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${days}
       ${wl ? `<p class="rm-wiki">${t.wiki}: ${wl}</p>` : ""}
@@ -110,6 +118,8 @@
     document.getElementById("updated").textContent = fmt(D.updated);
     document.getElementById("next").innerHTML = card(next(), true);
     document.getElementById("list").innerHTML = D.ROADMAP.map(m => `<li>${card(m, false)}</li>`).join("");
+    const tt = T[L()];
+    document.getElementById("ready").innerHTML = D.READY.map(x => `<li><span>${esc(x[L()])}</span><em>${tt.renew}: ${fmt(x.date)}</em></li>`).join("");
     document.getElementById("updates").innerHTML = D.UPDATES.map(u => `<li><time>${fmt(u.date)}</time> ${esc(u[L()])}</li>`).join("");
   }
   Site.init(EN);

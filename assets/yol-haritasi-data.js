@@ -49,7 +49,7 @@ window.SITE_DATA = {
       en: { t: "Seeing and unseen", d: "Everyone sees the world through their own eyes: sneak up from behind, stay in the shadows. Shops and buildings marked with icons on the map; a seamless step from menu to game. When you fall, you get one last chance: the death save.",
             test: ["Try sneaking up", "Find a shop on the map", "Watch the menu to game transition", "Wait for your companions to save you when downed"] } },
 
-    { id: "m4", status: "planned", start: "2027-02-08", build: "2027-03-15",
+    { id: "m4", status: "planned", start: "2027-02-08", build: "2027-03-29",
       tr: { t: "Akıcı dünya, canlı pazar", d: "Daha akıcı, takılmayan bir dünya. Tüccarlar artık gerçek tüccar gibi: ucuz alıp kârla satıyorlar, bazıları da beceriksiz. Platin, altın, gümüş ve bakır; servetini taşımak için mücevherler ve sarraflar.",
             test: ["Uzun yolculuklarda akıcılığa dikkat et", "Farklı tüccarlarla pazarlık et", "Paranı sarrafta mücevhere çevir"] },
       en: { t: "Smooth world, living market", d: "A smoother world without stutter. Merchants now trade like real merchants: buy low, sell at a profit, and some are just bad at it. Platinum, gold, silver and copper; gems and money changers to carry your fortune.",
@@ -73,7 +73,7 @@ window.SITE_DATA = {
       en: { t: "Choose your story", d: "You choose who you start as: your background gives you skills, items and acquaintances.",
             test: ["Start with different backgrounds", "Open your old saves"] } },
 
-    { id: "m8", status: "planned", start: "2027-08-16", build: "2027-10-11",
+    { id: "m8", status: "planned", start: "2027-08-16", build: "2027-11-01",
       tr: { t: "Yaşayan yerleşimler", d: "Köyler ve şehirler kendi hayatını yaşıyor: halkın içinden çıkan muhafızlar, karakollar, suç ve kovalamaca, tarlalar. Her NPC'nin bir kişiliği var; birbirleriyle konuşuyorlar, sen de katılabilirsin. Kervan yolları ve krallıklar arası ilişkiler.",
             test: ["Bir suç işle ve muhafızlardan kaç", "NPC'lerin sohbetlerine kulak ver", "Kervan yollarında yolculuk et"] },
       en: { t: "Living settlements", d: "Villages and cities live their own lives: guards drawn from the people, outposts, crime and pursuit, farms. Every NPC has a personality; they talk to each other and you can join in. Caravan routes and relations between kingdoms.",
@@ -127,7 +127,7 @@ window.SITE_DATA = {
     { id: "olum", group: "oyun", status: "planned", eta: "2027-02-22",
       tr: { t: "Baygınlık, ölüm ve diriltme", s: "Ölüm zarı, dostların yardımı, diriltme parşömeni.", body: "" },
       en: { t: "Downed, death and revival", s: "Death saves, help from allies, revival scrolls.", body: "" } },
-    { id: "ekonomi", group: "dunya", status: "planned", eta: "2027-03-15",
+    { id: "ekonomi", group: "dunya", status: "planned", eta: "2027-03-29",
       tr: { t: "Ekonomi ve para", s: "Tüccarlar, alış-satış, para birimleri, mücevherler ve sarraf.", body: "" },
       en: { t: "Economy and money", s: "Merchants, buying and selling, currencies, gems and money changers.", body: "" } },
     { id: "siniflar", group: "karakter", status: "planned", eta: "2027-04-12",
@@ -139,10 +139,10 @@ window.SITE_DATA = {
     { id: "baslangic", group: "karakter", status: "planned", eta: "2027-08-02",
       tr: { t: "Başlangıç geçmişi", s: "Hikâyeni seç: geçmişine göre yetenek, eşya ve ilişkiler.", body: "" },
       en: { t: "Starting background", s: "Choose your story: skills, items and relations by background.", body: "" } },
-    { id: "yerlesim", group: "dunya", status: "planned", eta: "2027-10-11",
+    { id: "yerlesim", group: "dunya", status: "planned", eta: "2027-11-01",
       tr: { t: "Yerleşimler ve NPC'ler", s: "Köyler, şehirler, muhafızlar, suç, NPC kişilikleri.", body: "" },
       en: { t: "Settlements and NPCs", s: "Villages, cities, guards, crime, NPC personalities.", body: "" } },
-    { id: "ticaret", group: "dunya", status: "planned", eta: "2027-10-11",
+    { id: "ticaret", group: "dunya", status: "planned", eta: "2027-11-01",
       tr: { t: "Ticaret yolları ve krallıklar", s: "Kervanlar, yol güvenliği, krallıklar arası ilişkiler.", body: "" },
       en: { t: "Trade routes and kingdoms", s: "Caravans, road safety, relations between kingdoms.", body: "" } },
     { id: "elementler", group: "oyun", status: "planned", eta: "2027-11-29",
@@ -190,5 +190,295 @@ window.SITE_DATA = {
     dev: { tr: "Geliştiriliyor", en: "In development" },
     planned: { tr: "Planlandı", en: "Planned" },
     done: { tr: "Tamamlandı", en: "Done" }
-  }
+  },
+
+  // Her kilometre taşında gelecek özellikler (yol haritası kartında "Neler geliyor").
+  FEATURES: {
+    "m0": {
+      "tr": [
+        "Özel yerler: gizli tapınaklar, harabeler ve diriltici hizmeti",
+        "Zindan ve Kule odalarında yeni düzen, kırılabilen ve kırık kalan duvarlar",
+        "Hazine odaları ve oda kapıları",
+        "Daha kalabalık ve canlı büyük şehirler",
+        "Yeteneklerde yavaşlatma, hızlandırma, zift ve atılma etkileri"
+      ],
+      "en": [
+        "Special places: hidden shrines, ruins and the reviver service",
+        "New layouts for dungeon and Tower rooms, walls that break and stay broken",
+        "Treasure rooms and room doors",
+        "Bigger, livelier large cities",
+        "Slow, haste, tar and dash effects on skills"
+      ]
+    },
+    "m1": {
+      "tr": [
+        "Bütün savaşlar dünyanın içinde, gerçek zamanlı",
+        "Üç yoldaşın yolculukta seni dizilimle takip ediyor",
+        "Yeni eylem çubuğu",
+        "Düşmanlar kendi silah ve zırhlarıyla",
+        "Ölen yoldaşı diriltme parşömeniyle geri getirme",
+        "Uzaktaki gruplar daha akıcı görünüyor"
+      ],
+      "en": [
+        "Every fight takes place in the world, in real time",
+        "Your three companions follow you in formation",
+        "New action bar",
+        "Enemies fight with their own weapons and armour",
+        "Bring fallen companions back with a revival scroll",
+        "Distant groups look smoother"
+      ]
+    },
+    "m2": {
+      "tr": [
+        "Serbest dolaşma ve savaş için ayrı, rahat kontroller",
+        "Tek tıkla yanına git ve etkileş, G ile etkileşim",
+        "Sağ tıkla her şeyin eylem listesi",
+        "Bütün tuşları kendine göre ata",
+        "Kamera: serbest döndürme, savaşta hedefi takip",
+        "Maceran bir köyün kenarındaki kampta başlıyor",
+        "Oyunu durdur, yavaşlat, 3 kata kadar hızlandır",
+        "Yeteneklerin için iki ayrı dizilim"
+      ],
+      "en": [
+        "Separate, comfortable controls for roaming and combat",
+        "One click to walk over and interact, interact with G",
+        "Right-click action list on everything",
+        "Rebind every key",
+        "Camera: free rotation, follows your target in combat",
+        "Your journey starts at a camp on a village's edge",
+        "Pause, slow down, or speed up to 3×",
+        "Two separate skill layouts"
+      ]
+    },
+    "m3": {
+      "tr": [
+        "Herkes kendi gözünden görür: arkadan yaklaş, gölgede kal",
+        "Haritada dükkân ve bina simgeleri",
+        "Haritada gördüğün ve duyduğun yerler ayrı görünür",
+        "Menüden oyuna siyah ekran olmadan geçiş",
+        "Menüde yeraltından fışkıran Kule yaratıkları",
+        "Baygınken ölüm zarı: yoldaşların seni kurtarabilir"
+      ],
+      "en": [
+        "Everyone sees through their own eyes: sneak up, stay in the shadows",
+        "Shop and building icons on the map",
+        "Places you've seen and places you've heard of shown differently",
+        "From menu to game without a black screen",
+        "Tower creatures bursting from underground in the menu",
+        "Death saves while downed: your companions can save you"
+      ]
+    },
+    "m4": {
+      "tr": [
+        "Daha akıcı, takılmayan bir dünya",
+        "Tüccarlar ucuz alıp kârla satıyor; bazıları beceriksiz",
+        "Platin, altın, gümüş ve bakır",
+        "Mücevherler ve sarraflar",
+        "Yepyeni oyun arayüzü: ekip, karakter, envanter, görev günlüğü",
+        "Arayüz ölçeği ve renk körü kipi",
+        "Dünya olayları ve haberler daha tutarlı"
+      ],
+      "en": [
+        "A smoother world without stutter",
+        "Merchants buy low and sell at a profit; some are clumsy",
+        "Platinum, gold, silver and copper",
+        "Gems and money changers",
+        "A brand-new game interface: party, character, inventory, quest log",
+        "Interface scale and colour-blind mode",
+        "More consistent world events and news"
+      ]
+    },
+    "m5": {
+      "tr": [
+        "22 sınıf, her biri kendi oyun tarzıyla",
+        "Her silahın hafif ve ağır saldırısı, kalkanla blok",
+        "Yaratıkların yeni saldırıları",
+        "Oyun Türkçe, İngilizce ve Almanca"
+      ],
+      "en": [
+        "22 classes, each with its own play style",
+        "Light and heavy attacks for every weapon, blocking with shields",
+        "New creature attacks",
+        "The game in Turkish, English and German"
+      ]
+    },
+    "m6": {
+      "tr": [
+        "Birbirini tetikleyen yetenekler",
+        "Can çalan büyüler, kalkanlar, yansıtma",
+        "Alan, zincir ve dalga büyüleri",
+        "Yaratık, totem ve iskelet çağırma",
+        "Uzun süren, bölünebilen güçlü büyüler",
+        "Gizlilik, korku ve kafa karıştırma etkileri"
+      ],
+      "en": [
+        "Skills that trigger each other",
+        "Life-stealing spells, shields, reflection",
+        "Area, chain and wave spells",
+        "Summon creatures, totems and skeletons",
+        "Long, interruptible powerful spells",
+        "Stealth, fear and confusion effects"
+      ]
+    },
+    "m7": {
+      "tr": [
+        "Kim olarak başlayacağını seç: memleket, aile, geçmiş",
+        "Geçmişine göre yetenek, eşya ve tanıdıklar",
+        "Yeni görevler ve görev günlüğü"
+      ],
+      "en": [
+        "Choose who you start as: homeland, family, past",
+        "Skills, items and acquaintances from your background",
+        "New quests and quest log"
+      ]
+    },
+    "m8": {
+      "tr": [
+        "Halkın içinden muhafızlar, karakollar ve devriyeler",
+        "Suç, kovalamaca, rüşvet",
+        "Kişilikli NPC'ler; birbirleriyle konuşuyorlar",
+        "Söylentiler ve haberler köyden köye yayılıyor",
+        "Dünyadan doğan görevler, yaşayan ilan panoları",
+        "Loncalar, unvanlar ve itibar",
+        "Kervanla, binekle yolculuk; yolda sürprizler",
+        "Tarlalar, hane ekonomisi, krallıklar arası ilişkiler"
+      ],
+      "en": [
+        "Guards from the people, outposts and patrols",
+        "Crime, pursuit, bribery",
+        "NPCs with personalities who talk to each other",
+        "Rumours and news spread from village to village",
+        "Quests born from the world, living notice boards",
+        "Guilds, titles and reputation",
+        "Travel by caravan or mount, surprises on the road",
+        "Farms, household economy, relations between kingdoms"
+      ]
+    },
+    "m9": {
+      "tr": [
+        "Irkını, bedenini ve güçlerini seçerek karakter yaratma",
+        "Açılış hikâyesi",
+        "Parçalardan kurulan yetenek ve eşyalar",
+        "Elementler birbirine tepki veriyor: ateş, buz, su, zehir",
+        "Eşyalar aşınıyor ve bakım istiyor",
+        "Binekler ve kampta bekleyen ekip",
+        "Açlık, susuzluk, uyku ve yorgunluk daha gerçekçi",
+        "Dünyada kurulan kamp ve kalıcı üs",
+        "Her türe özgü hareketler"
+      ],
+      "en": [
+        "Character creation: race, build and strengths",
+        "An opening story",
+        "Skills and items built from parts",
+        "Elements react to each other: fire, ice, water, poison",
+        "Items wear down and need care",
+        "Mounts, and a party that waits at camp",
+        "More realistic hunger, thirst, sleep and fatigue",
+        "Camps built in the world and a permanent base",
+        "Movement unique to every species"
+      ]
+    },
+    "m10": {
+      "tr": [
+        "Ormanlar, mevsimler ve mevsim renkleri",
+        "Fırtına, tipi, sis; rüzgâr okları saptırıyor",
+        "Islanmak, üşümek, hastalanmak",
+        "Yeraltına inen zindanlar, kazı ve madenler",
+        "Kule'nin çevresi: tarikat kampları",
+        "Ay evreleri, karanlık geceler",
+        "Yollarla ve kapılarla daha düzenli, ferah şehirler",
+        "Daha çeşitli bina biçimleri",
+        "Yerleşimlerde salgınlar"
+      ],
+      "en": [
+        "Forests, seasons and seasonal colours",
+        "Storms, blizzards, fog; wind deflects arrows",
+        "Getting wet, cold and sick",
+        "Dungeons reaching underground, digging and mines",
+        "Around the Tower: cult camps",
+        "Moon phases, dark nights",
+        "Tidier, roomier cities with roads and doors",
+        "More varied building shapes",
+        "Epidemics in settlements"
+      ]
+    },
+    "m11": {
+      "tr": [
+        "Dünyayı izleyen ve seçtiğin zorluğa göre karşılık veren gözcü",
+        "Kızıl ay ve mavi ay geceleri",
+        "Kendi oyuncu profilin",
+        "Çevrim içi hesap"
+      ],
+      "en": [
+        "A watcher that observes the world and responds to your chosen difficulty",
+        "Red moon and blue moon nights",
+        "Your own player profile",
+        "Online account"
+      ]
+    }
+  },
+
+  // Bugün oyunda olan ve güncellenecek sistemler (ayrıntı yazılmaz; yalnız güncelleme tarihi).
+  READY: [
+    {
+      "tr": "Gerçek zamanlı savaş",
+      "en": "Real-time combat",
+      "date": "2027-01-11"
+    },
+    {
+      "tr": "Açık dünya, köyler ve şehirler",
+      "en": "Open world, villages and cities",
+      "date": "2028-01-10"
+    },
+    {
+      "tr": "Yoldaşlar",
+      "en": "Companions",
+      "date": "2027-11-29"
+    },
+    {
+      "tr": "Dükkânlar ve ticaret",
+      "en": "Shops and trade",
+      "date": "2027-03-29"
+    },
+    {
+      "tr": "Görevler",
+      "en": "Quests",
+      "date": "2027-11-01"
+    },
+    {
+      "tr": "Kamp ve dinlenme",
+      "en": "Camping and rest",
+      "date": "2027-11-29"
+    },
+    {
+      "tr": "Zindanlar ve Kule",
+      "en": "Dungeons and the Tower",
+      "date": "2028-02-28"
+    },
+    {
+      "tr": "Harita ve hızlı yolculuk",
+      "en": "Map and fast travel",
+      "date": "2027-11-01"
+    },
+    {
+      "tr": "Dünya olayları ve haberler",
+      "en": "World events and news",
+      "date": "2027-11-01"
+    },
+    {
+      "tr": "NPC'lerin günlük hayatı",
+      "en": "NPC daily life",
+      "date": "2027-11-01"
+    },
+    {
+      "tr": "Ana menü",
+      "en": "Main menu",
+      "date": "2027-02-22"
+    },
+    {
+      "tr": "Oyun arayüzü",
+      "en": "Game interface",
+      "date": "2027-03-29"
+    }
+  ]
 };
