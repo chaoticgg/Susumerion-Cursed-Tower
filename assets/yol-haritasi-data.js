@@ -43,11 +43,11 @@ window.SITE_DATA = {
       en: { t: "At your fingertips", d: "Controls that suit roaming and fighting, one-click interaction, a right-click menu and fully rebindable keys. Your journey starts at a camp on a village's edge; slow the game down, speed it up or pause it any time.",
             test: ["Rebind keys to your liking", "Interact with G and by clicking", "Change game speed, pause"] } },
 
-    { id: "m3", status: "planned", start: "2027-02-01", build: "2027-02-22",
-      tr: { t: "Görmek ve görünmemek", d: "Herkes dünyayı kendi gözünden görüyor: arkasından sessizce yaklaşabilir, gölgede kalabilirsin. Haritada dükkânlar ve binalar simgeleriyle; menüden oyuna kesintisiz geçiş. Düştüğünde son bir şansın var: ölüm zarı.",
-            test: ["Gizlice yaklaşmayı dene", "Haritada dükkân ara", "Menüden oyuna geçişi izle", "Baygınken yoldaşlarının seni kurtarmasını bekle"] },
-      en: { t: "Seeing and unseen", d: "Everyone sees the world through their own eyes: sneak up from behind, stay in the shadows. Shops and buildings marked with icons on the map; a seamless step from menu to game. When you fall, you get one last chance: the death save.",
-            test: ["Try sneaking up", "Find a shop on the map", "Watch the menu to game transition", "Wait for your companions to save you when downed"] } },
+    { id: "m3", status: "planned", start: "2027-02-01", build: "2027-03-01",
+      tr: { t: "Görmek ve görünmemek", d: "Herkes dünyayı kendi gözünden görüyor: arkasından sessizce yaklaşabilir, gölgede kalabilirsin. Şehirler ferahlıyor: binalar arasında nefes alacak boşluk, yola bakan kapılar, şehrin çevresinden dolanan yollar. Haritada dükkânlar ve binalar simgeleriyle; menüden oyuna kesintisiz geçiş. Düştüğünde son bir şansın var: ölüm zarı.",
+            test: ["Gizlice yaklaşmayı dene", "Haritada dükkân ara", "Menüden oyuna geçişi izle", "Baygınken yoldaşlarının seni kurtarmasını bekle", "Köy ve şehirlerde dolaş: sıkışık yer kaldı mı?"] },
+      en: { t: "Seeing and unseen", d: "Everyone sees the world through their own eyes: sneak up from behind, stay in the shadows. Cities open up: room to breathe between buildings, doors facing the road, roads circling the town. Shops and buildings marked with icons on the map; a seamless step from menu to game. When you fall, you get one last chance: the death save.",
+            test: ["Try sneaking up", "Find a shop on the map", "Watch the menu to game transition", "Wait for your companions to save you when downed", "Walk around villages and cities: anywhere still cramped?"] } },
 
     { id: "m4", status: "planned", start: "2027-02-08", build: "2027-03-29",
       tr: { t: "Akıcı dünya, canlı pazar", d: "Daha akıcı, takılmayan bir dünya. Tüccarlar artık gerçek tüccar gibi: ucuz alıp kârla satıyorlar, bazıları da beceriksiz. Platin, altın, gümüş ve bakır; servetini taşımak için mücevherler ve sarraflar.",
@@ -118,13 +118,13 @@ window.SITE_DATA = {
     { id: "kontroller", group: "oyun", status: "planned", eta: "2027-02-01",
       tr: { t: "Kontroller", s: "Serbest dolaşma ve savaş kontrolleri, etkileşim, tuş atama, oyun hızı.", body: "" },
       en: { t: "Controls", s: "Roaming and combat controls, interaction, key rebinding, game speed.", body: "" } },
-    { id: "gorus", group: "oyun", status: "planned", eta: "2027-02-22",
+    { id: "gorus", group: "oyun", status: "planned", eta: "2027-03-01",
       tr: { t: "Görüş ve gizlilik", s: "Kim neyi, nereden görür; gizlice yaklaşmak.", body: "" },
       en: { t: "Vision and stealth", s: "Who sees what and from where; sneaking up.", body: "" } },
-    { id: "harita", group: "dunya", status: "planned", eta: "2027-02-22",
+    { id: "harita", group: "dunya", status: "planned", eta: "2027-03-01",
       tr: { t: "Harita", s: "Dünya haritası, bina ve dükkân simgeleri.", body: "" },
       en: { t: "Map", s: "World map, building and shop icons.", body: "" } },
-    { id: "olum", group: "oyun", status: "planned", eta: "2027-02-22",
+    { id: "olum", group: "oyun", status: "planned", eta: "2027-03-01",
       tr: { t: "Baygınlık, ölüm ve diriltme", s: "Ölüm zarı, dostların yardımı, diriltme parşömeni.", body: "" },
       en: { t: "Downed, death and revival", s: "Death saves, help from allies, revival scrolls.", body: "" } },
     { id: "ekonomi", group: "dunya", status: "planned", eta: "2027-03-29",
@@ -257,7 +257,10 @@ window.SITE_DATA = {
         "Haritada gördüğün ve duyduğun yerler ayrı görünür",
         "Menüden oyuna siyah ekran olmadan geçiş",
         "Menüde yeraltından fışkıran Kule yaratıkları",
-        "Baygınken ölüm zarı: yoldaşların seni kurtarabilir"
+        "Baygınken ölüm zarı: yoldaşların seni kurtarabilir",
+        "Daha ferah şehirler: binalar arasında boşluk, her kapıya uzanan patika",
+        "Şehrin çevresinden dolanan yollar; atölyeler ve çiftlikler yol boyunca, ana yol açık",
+        "Köylerin çevresinde tarlalar, bostanlar ve ağıllar eksiksiz"
       ],
       "en": [
         "Everyone sees through their own eyes: sneak up, stay in the shadows",
@@ -265,7 +268,10 @@ window.SITE_DATA = {
         "Places you've seen and places you've heard of shown differently",
         "From menu to game without a black screen",
         "Tower creatures bursting from underground in the menu",
-        "Death saves while downed: your companions can save you"
+        "Death saves while downed: your companions can save you",
+        "Roomier cities: space between buildings, a path to every door",
+        "Roads circling each town; workshops and farms along them, main road kept clear",
+        "Fields, gardens and pens all around the villages"
       ]
     },
     "m4": {
@@ -386,8 +392,8 @@ window.SITE_DATA = {
         "Yeraltına inen zindanlar, kazı ve madenler",
         "Kule'nin çevresi: tarikat kampları",
         "Ay evreleri, karanlık geceler",
-        "Yollarla ve kapılarla daha düzenli, ferah şehirler",
-        "Daha çeşitli bina biçimleri",
+        "Açılıp kapanan, kilitlenebilen kapılar",
+        "Daha çeşitli bina biçimleri ve iç mekânlar",
         "Yerleşimlerde salgınlar"
       ],
       "en": [
@@ -397,8 +403,8 @@ window.SITE_DATA = {
         "Dungeons reaching underground, digging and mines",
         "Around the Tower: cult camps",
         "Moon phases, dark nights",
-        "Tidier, roomier cities with roads and doors",
-        "More varied building shapes",
+        "Doors that open, close and lock",
+        "More varied building shapes and interiors",
         "Epidemics in settlements"
       ]
     },
@@ -428,7 +434,7 @@ window.SITE_DATA = {
     {
       "tr": "Açık dünya, köyler ve şehirler",
       "en": "Open world, villages and cities",
-      "date": "2028-01-10"
+      "date": "2027-03-01"
     },
     {
       "tr": "Yoldaşlar",
@@ -473,7 +479,7 @@ window.SITE_DATA = {
     {
       "tr": "Ana menü",
       "en": "Main menu",
-      "date": "2027-02-22"
+      "date": "2027-03-01"
     },
     {
       "tr": "Oyun arayüzü",
