@@ -35,7 +35,7 @@ window.SITE_DATA = {
             test: ["Every fight taking place in the world", "Companion following and formation", "Action bar, revival scroll"] },
       days: [
         ["2026-12-22", "Eski savaşın kaldırılmasına hazırlık", "Preparing to remove old combat"],
-        ["2026-12-30", "Yoldaşlar dünyada, eylem çubuğu (yılbaşı payı dahil)", "Companions in the world, action bar (holiday buffer included)"],
+        ["2026-12-30", "Yoldaşlar dünyada, eylem çubuğu", "Companions in the world, action bar"],
         ["2027-01-06", "Gerçek donanımlı düşmanlar, diriltme parşömeni", "Enemies with real gear, revival scroll"],
         ["2027-01-11", "Test sürümü", "Test build"] ] },
 
@@ -70,9 +70,9 @@ window.SITE_DATA = {
             test: ["New skill types in every interim build", "Status effects and protection", "Summoned creatures"] } },
 
     { id: "m7", status: "planned", start: "2027-07-05", build: "2027-08-02",
-      tr: { t: "Başlangıç senaryoları ve kayıt", d: "Başlangıç geçmişleri, yeni kayıt sürümü, sınıf testleri. Ardından iki hafta yedek.",
+      tr: { t: "Başlangıç senaryoları ve kayıt", d: "Başlangıç geçmişleri, yeni kayıt sürümü, sınıf testleri.",
             test: ["Başlangıç geçmişleri", "Eski kayıtların açılması"] },
-      en: { t: "Starting scenarios and saves", d: "Starting backgrounds, a new save version, class tests. Followed by two buffer weeks.",
+      en: { t: "Starting scenarios and saves", d: "Starting backgrounds, a new save version, class tests.",
             test: ["Starting backgrounds", "Opening old saves"] } },
 
     { id: "m8", status: "planned", start: "2027-08-16", build: "2027-10-11",
