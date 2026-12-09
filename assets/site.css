@@ -178,3 +178,73 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
   .form-card { padding: 22px 18px; }
   .page { padding-top: 96px; }
 }
+
+/* yol haritası ve wiki */
+.muted { color: var(--muted); }
+.nav a[aria-current="page"] { color: var(--gold); }
+.tag { display: inline-block; font: 700 11px/1 "Cinzel", serif; letter-spacing: .1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.tag-live, .tag-done { color: #8fdca8; border-color: rgba(80,170,110,.6); background: rgba(80,170,110,.1); }
+.tag-test { color: #c8b0ff; border-color: rgba(138,92,246,.6); background: rgba(138,92,246,.12); }
+.tag-dev { color: var(--gold); border-color: rgba(217,164,65,.6); background: rgba(217,164,65,.1); }
+.rm-notice { max-width: 760px; padding: 14px 18px; border-left: 2px solid var(--violet); background: var(--panel); border-radius: 0 10px 10px 0; margin-bottom: 40px; }
+.rm-notice p { margin: 0; font-size: 16px; }
+.rm-notice p + p { margin-top: 6px; font-size: 14px; }
+.rm-block { padding: 0 0 48px; }
+.rm-block > h2 { font-size: 24px; margin-bottom: 14px; }
+.rm-block > p { font-size: 16px; margin: 0 0 18px; }
+.rm-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; position: relative; }
+.rm-list::before { content: ""; position: absolute; left: 9px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(var(--gold), var(--line)); }
+.rm-list > li { padding-left: 34px; position: relative; }
+.rm-list > li::before { content: ""; position: absolute; left: 3px; top: 26px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--gold); }
+.rm-card { padding: 20px 22px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); }
+.rm-card.is-done { opacity: .75; }
+.rm-card header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.rm-card h3 { font-size: 20px; }
+.rm-card h4 { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .08em; color: var(--gold); margin: 14px 0 4px; text-transform: uppercase; }
+.rm-card p, .rm-card li { color: var(--muted); font-size: 16px; }
+.rm-card p { margin: 10px 0 0; }
+.rm-card ul { margin: 0; padding-left: 20px; }
+.rm-dates { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px !important; }
+.rm-dates strong { color: var(--text); }
+.rm-note { color: #f0b37a !important; }
+.rm-wiki { font-size: 15px !important; }
+.rm-card details { margin-top: 12px; }
+.rm-card summary { cursor: pointer; color: var(--text); font-family: "Cinzel", serif; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.rm-days { border-collapse: collapse; margin-top: 8px; font-size: 15px; color: var(--muted); }
+.rm-days td { padding: 4px 16px 4px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.rm-days td:first-child { color: var(--text); white-space: nowrap; }
+.rm-updates { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.rm-updates li { color: var(--muted); font-size: 16px; }
+.rm-updates time { color: var(--gold); font-family: "Cinzel", serif; font-size: 14px; margin-right: 8px; }
+.wiki { display: grid; grid-template-columns: 260px 1fr; gap: 36px; align-items: start; }
+.wiki-nav { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding-right: 6px; }
+.wiki-nav h2 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 18px 0 6px; }
+.wiki-nav h2:first-child { margin-top: 0; }
+.wiki-nav ul { list-style: none; padding: 0; margin: 0; }
+.wiki-nav a { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; color: var(--muted); text-decoration: none; font-size: 16px; }
+.wiki-nav a:hover { color: var(--text); background: var(--panel); }
+.wiki-nav a[aria-current="page"] { color: var(--text); background: var(--panel); border: 1px solid var(--line); }
+.dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--line); }
+.dot-live, .dot-done { background: #5fbf80; } .dot-test { background: var(--violet); } .dot-dev { background: var(--gold); }
+.wiki-page { padding: 28px 30px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); min-height: 320px; outline: none; }
+.wiki-page header { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.wiki-page header h2 { font-size: 28px; }
+.wiki-page h3 { font-size: 18px; margin: 22px 0 6px; color: var(--gold); }
+.wiki-page p, .wiki-page li { color: var(--muted); font-size: 17px; }
+.wiki-page strong { color: var(--text); }
+.wiki-sum { font-style: italic; color: var(--text) !important; }
+.wiki-soon { margin-top: 22px; padding: 18px 20px; border: 1px dashed var(--line); border-radius: 10px; }
+.wiki-soon p { margin: 0 0 10px; }
+/* ana sayfa: yol haritası kutusu */
+.road { background: var(--bg-2); border-block: 1px solid var(--line); }
+.road-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 32px; align-items: start; }
+.road-links { display: grid; gap: 14px; }
+.road-links a.card { display: block; padding: 18px 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; text-decoration: none; color: var(--text); }
+.road-links a.card:hover { border-color: var(--gold); }
+.road-links a.card strong { font-family: "Cinzel", serif; color: var(--gold); display: block; }
+.road-links a.card span { color: var(--muted); font-size: 16px; }
+@media (max-width: 860px) {
+  .wiki, .road-grid { grid-template-columns: 1fr; }
+  .wiki-nav { position: static; max-height: none; }
+  .wiki-page { padding: 22px 18px; }
+}

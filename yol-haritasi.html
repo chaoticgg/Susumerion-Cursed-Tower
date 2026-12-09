@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yol haritası · Susumerion: Cursed Tower</title>
+<meta name="description" content="Susumerion: Cursed Tower yol haritası: gelecek özellikler, test sürümlerinin hedef tarihleri ve güncellemeler.">
+<meta name="theme-color" content="#0d0b12">
+<link rel="icon" href="assets/game-keyart.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/studio-logo.jpg" alt=""><span lang="en">Chaotic Good Studio</span></a>
+    <div class="top-right">
+      <nav class="nav">
+        <a href="./" data-i18n="navHome">Ana sayfa</a>
+        <a href="wiki.html" data-i18n="navWiki">Wiki</a>
+        <a href="yol-haritasi.html" aria-current="page" data-i18n="navRoad">Yol haritası</a>
+        <a href="./#test" data-i18n="navTest">Kapalı Test</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow" data-i18n="eyebrow">Kapalı alfa</p>
+      <h1 class="section-title" data-i18n="title">Yol haritası</h1>
+      <p data-i18n="intro">Hangi özelliğin hangi gün test sürümüyle geleceğini burada görürsün. Her aşama bitince bu sayfa ve ilgili <a href="wiki.html">wiki</a> sayfası güncellenir.</p>
+    </div>
+
+    <div class="rm-notice">
+      <p data-i18n="notice"><strong>Tarihler hedeftir.</strong> Aralarında bilerek bol pay bırakıldı; yine de kayarsa yeni tarih ve kısa sebebi burada yazar.</p>
+      <p class="muted"><span data-i18n="updatedLbl">Son güncelleme:</span> <span id="updated"></span></p>
+    </div>
+
+    <section class="rm-block" aria-labelledby="nextH">
+      <h2 id="nextH" data-i18n="nextTitle">Sıradaki test sürümü</h2>
+      <div id="next"></div>
+    </section>
+
+    <section class="rm-block" aria-labelledby="allH">
+      <h2 id="allH" data-i18n="allTitle">Bütün aşamalar</h2>
+      <p class="muted" data-i18n="testerHint">Testçiler: her aşamada “Bu sürümde ne denemeli” listesine bak; sorun gördüğün anda oyunda <strong>F8</strong>'e bas.</p>
+      <ol class="rm-list" id="list"></ol>
+    </section>
+
+    <section class="rm-block" aria-labelledby="updH">
+      <h2 id="updH" data-i18n="updTitle">Güncellemeler</h2>
+      <ul class="rm-updates" id="updates"></ul>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <span lang="en">Chaotic Good Studio</span></span>
+    <a href="#top" data-i18n="backTop">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/yol-haritasi-data.js"></script>
+<script src="assets/yol-haritasi.js"></script>
+<script>
+(() => {
+  const EN = {
+    navHome: "Home", navWiki: "Wiki", navRoad: "Roadmap", navTest: "Closed Test",
+    eyebrow: "Closed alpha", title: "Roadmap",
+    intro: "See which feature arrives with which test build, by day. When a stage is finished, this page and the related <a href=\"wiki.html\">wiki</a> page are updated.",
+    notice: "<strong>Dates are targets.</strong> Generous gaps were left between them on purpose; if one still slips, the new date and a short reason appear here.",
+    updatedLbl: "Last updated:", nextTitle: "Next test build", allTitle: "All stages",
+    testerHint: "Testers: check the “What to test in this build” list for each stage; press <strong>F8</strong> in game the moment you see a problem.",
+    updTitle: "Updates", backTop: "Back to top ↑",
+    docTitle: "Roadmap · Susumerion: Cursed Tower",
+    metaDesc: "Susumerion: Cursed Tower roadmap: upcoming features, target dates of test builds and updates."
+  };
+  const T = { tr: { build: "Test sürümü", start: "Başlangıç", tryIt: "Bu sürümde ne denemeli", days: "Gün gün", wiki: "İlgili wiki sayfaları" },
+              en: { build: "Test build", start: "Start", tryIt: "What to test in this build", days: "Day by day", wiki: "Related wiki pages" } };
+  const WIKI_OF = { m1: ["savas"], m2: ["kontroller"], m3: ["gorus", "harita", "olum"], m4: ["ekonomi"], m5: ["siniflar"], m6: ["yetenekler"], m7: ["baslangic"],
+                    m8: ["yerlesim", "ticaret"], m9: ["elementler", "karakter", "ekipman", "yoldaslar"], m10: ["doga", "yeralti", "ay", "kule"], m11: ["zorluk", "profil"] };
+
+  function card(m, open) {
+    const { D, L, esc, fmt, tag } = RM, l = L(), c = m[l], t = T[l];
+    const days = m.days ? `<details${open ? " open" : ""}><summary>${t.days}</summary><table class="rm-days">${
+      m.days.map(d => `<tr><td>${fmt(d[0], true)}</td><td>${esc(l === "en" ? d[2] : d[1])}</td></tr>`).join("")}</table></details>` : "";
+    const wl = (WIKI_OF[m.id] || []).map(id => { const w = D.WIKI.find(x => x.id === id); return `<a href="wiki.html#${id}">${esc(w[l].t)}</a>`; }).join(" · ");
+    return `<article class="rm-card${m.status === "done" ? " is-done" : ""}">
+      <header><h3>${esc(c.t)}</h3>${tag(m.status)}</header>
+      <p class="rm-dates"><span>${t.start}: ${fmt(m.start)}</span><strong>${t.build}: ${fmt(m.build, true)}</strong></p>
+      ${m.note ? `<p class="rm-note">${esc(m.note[l] || m.note)}</p>` : ""}
+      <p>${esc(c.d)}</p>
+      <h4>${t.tryIt}</h4><ul>${c.test.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${days}
+      ${wl ? `<p class="rm-wiki">${t.wiki}: ${wl}</p>` : ""}
+    </article>`;
+  }
+  function render() {
+    const { D, L, esc, fmt, next } = RM;
+    document.getElementById("updated").textContent = fmt(D.updated);
+    document.getElementById("next").innerHTML = card(next(), true);
+    document.getElementById("list").innerHTML = D.ROADMAP.map(m => `<li>${card(m, false)}</li>`).join("");
+    document.getElementById("updates").innerHTML = D.UPDATES.map(u => `<li><time>${fmt(u.date)}</time> ${esc(u[L()])}</li>`).join("");
+  }
+  Site.init(EN);
+  Site.onLang(render);
+  render();
+})();
+</script>
+</body>
+</html>

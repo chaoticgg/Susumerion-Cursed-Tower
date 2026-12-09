@@ -26,6 +26,8 @@
       <nav class="nav">
         <a href="#oyun" data-i18n="navGame">Oyun</a>
         <a href="#fragman" data-i18n="navTrailer">Fragman</a>
+        <a href="#yol" data-i18n="navRoad">Yol haritası</a>
+        <a href="wiki.html" data-i18n="navWiki">Wiki</a>
         <a href="#test" data-i18n="navTest">Kapalı Test</a>
       </nav>
       <div class="lang" role="group" aria-label="Dil / Language">
@@ -48,6 +50,7 @@
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><span data-i18n="ctaTrailer">Fragmanı izle</span>
         </a>
         <a class="btn btn-ghost" href="kayit.html" data-i18n="ctaTest">Alfaya kayıt ol</a>
+        <a class="btn btn-ghost" href="yol-haritasi.html" data-i18n="ctaRoad">Yol haritası</a>
       </div>
     </div>
   </section>
@@ -77,6 +80,21 @@
     </div>
   </section>
 
+  <section id="yol" class="road">
+    <div class="wrap road-grid">
+      <div>
+        <h2 class="section-title" data-i18n="roadTitle">Sırada ne var?</h2>
+        <p class="muted" data-i18n="roadText">Oyun her aşamada büyüyor. Hangi özelliğin hangi gün test sürümüyle geleceği yol haritasında; tarihler hedeftir.</p>
+        <div id="roadNext"></div>
+      </div>
+      <div class="road-links">
+        <a class="card" href="yol-haritasi.html"><strong data-i18n="rl1t">Yol haritası</strong><span data-i18n="rl1">Bütün aşamalar, test sürümü günleri, güncellemeler.</span></a>
+        <a class="card" href="wiki.html"><strong data-i18n="rl2t">Wiki</strong><span data-i18n="rl2">Oyunun sistemleri; gelen her özellikle yeni sayfa.</span></a>
+        <a class="card" href="wiki.html#test"><strong data-i18n="rl3t">Testçi rehberi</strong><span data-i18n="rl3">Launcher, F8 ile hata bildirme, her sürümde ne denenmeli.</span></a>
+      </div>
+    </div>
+  </section>
+
   <section id="test">
     <div class="wrap test-grid">
       <div>
@@ -99,6 +117,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg><span data-i18n="dlBtn">Launcher'ı indir</span>
         </a>
         <p class="note" data-i18n="dlNote">Windows "bilgisayarınızı korudu" uyarısı gösterirse <strong>Ek bilgi → Yine de çalıştır</strong> de. Launcher henüz imzalı değil.</p>
+        <p class="note" data-i18n="dlGuide">Yeni misin? <a href="wiki.html#test">Testçi rehberini</a> oku; sıradaki test sürümünün günü <a href="yol-haritasi.html">yol haritasında</a>.</p>
         <p class="note"><span data-i18n="dlAll">Tüm sürümler:</span> <a href="https://github.com/chaoticgg/Susumerion-Cursed-Tower/releases">GitHub Releases</a></p>
       </aside>
     </div>
@@ -123,11 +142,20 @@
 </footer>
 
 <script src="assets/site.js"></script>
+<script src="assets/yol-haritasi-data.js"></script>
+<script src="assets/yol-haritasi.js"></script>
 <script>
 (() => {
   // Türkçe metin sayfada; İngilizcesi burada (assets/site.js dili değiştirir).
   const EN = {
-    navGame: "Game", navTrailer: "Trailer", navTest: "Closed Test",
+    navGame: "Game", navTrailer: "Trailer", navTest: "Closed Test", navRoad: "Roadmap", navWiki: "Wiki",
+    ctaRoad: "Roadmap",
+    roadTitle: "What's next?",
+    roadText: "The game grows with every stage. The roadmap shows which feature arrives with which test build, by day; dates are targets.",
+    rl1t: "Roadmap", rl1: "All stages, test build days, updates.",
+    rl2t: "Wiki", rl2: "The game's systems; a new page with every feature.",
+    rl3t: "Tester guide", rl3: "Launcher, reporting bugs with F8, what to test in each build.",
+    dlGuide: "New here? Read the <a href=\"wiki.html#test\">tester guide</a>; the next test build's day is on the <a href=\"yol-haritasi.html\">roadmap</a>.",
     eyebrow: "Open world action RPG",
     lead: "The seals binding the tower are breaking one by one. The curse has awakened, and chaos is spilling into the world.",
     ctaTrailer: "Watch the trailer", ctaTest: "Sign up for the alpha",
@@ -156,6 +184,13 @@
     metaDesc: "Susumerion: Cursed Tower — an open world action RPG by Chaotic Good Studio. The seals are broken, chaos is coming."
   };
   Site.init(EN);
+  // Sıradaki kilometre taşı kutusu (veri: yol-haritasi-data.js).
+  const nextBox = () => {
+    const m = RM.next(), l = RM.L(), c = m[l];
+    document.getElementById("roadNext").innerHTML = `<article class="rm-card"><header><h3>${RM.esc(c.t)}</h3>${RM.tag(m.status)}</header>
+      <p class="rm-dates"><strong>${l === "en" ? "Test build" : "Test sürümü"}: ${RM.fmt(m.build, true)}</strong></p><p>${RM.esc(c.d)}</p></article>`;
+  };
+  Site.onLang(nextBox); nextBox();
   // Hareketi azalt tercihinde arka plan videosu oynamaz.
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const v = document.getElementById("heroVideo");

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wiki · Susumerion: Cursed Tower</title>
+<meta name="description" content="Susumerion: Cursed Tower wiki: oyunun sistemleri, testçi rehberi ve gelecek özellikler.">
+<meta name="theme-color" content="#0d0b12">
+<link rel="icon" href="assets/game-keyart.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Spectral:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="top solid" id="top">
+  <div class="wrap">
+    <a class="brand" href="./"><img src="assets/studio-logo.jpg" alt=""><span lang="en">Chaotic Good Studio</span></a>
+    <div class="top-right">
+      <nav class="nav">
+        <a href="./" data-i18n="navHome">Ana sayfa</a>
+        <a href="wiki.html" aria-current="page" data-i18n="navWiki">Wiki</a>
+        <a href="yol-haritasi.html" data-i18n="navRoad">Yol haritası</a>
+        <a href="./#test" data-i18n="navTest">Kapalı Test</a>
+      </nav>
+      <div class="lang" role="group" aria-label="Dil / Language">
+        <button type="button" data-lang="tr" aria-pressed="true">TR</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <div class="wrap">
+    <div class="page-head">
+      <p class="eyebrow" data-i18n="eyebrow">Oyuncular ve testçiler için</p>
+      <h1 class="section-title" data-i18n="title">Wiki</h1>
+      <p data-i18n="intro">Oyunun varacağı hâle göre kuruldu. Bir özellik test sürümüne girdiğinde sayfası yazılır; henüz gelmeyenler hedef tarihleriyle “yakında” olarak durur. Tarihlerin tamamı <a href="yol-haritasi.html">yol haritasında</a>.</p>
+    </div>
+    <div class="wiki">
+      <nav class="wiki-nav" id="wnav" aria-label="Wiki"></nav>
+      <article class="wiki-page" id="wpage" tabindex="-1"></article>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="year">2026</span> <span lang="en">Chaotic Good Studio</span></span>
+    <a href="#top" data-i18n="backTop">Başa dön ↑</a>
+  </div>
+</footer>
+
+<script src="assets/site.js"></script>
+<script src="assets/yol-haritasi-data.js"></script>
+<script src="assets/yol-haritasi.js"></script>
+<script>
+(() => {
+  const EN = {
+    navHome: "Home", navWiki: "Wiki", navRoad: "Roadmap", navTest: "Closed Test",
+    eyebrow: "For players and testers", title: "Wiki",
+    intro: "Built around the game as it will be. When a feature enters a test build, its page is written; the rest wait as “coming soon” with target dates. All dates are on the <a href=\"yol-haritasi.html\">roadmap</a>.",
+    backTop: "Back to top ↑", docTitle: "Wiki · Susumerion: Cursed Tower",
+    metaDesc: "Susumerion: Cursed Tower wiki: game systems, tester guide and upcoming features."
+  };
+  const T = { tr: { soon: "Bu sayfa özellik test sürümüne girdiğinde yazılacak.", eta: "Hedef test sürümü", road: "Yol haritasında gör" },
+              en: { soon: "This page will be written when the feature enters a test build.", eta: "Target test build", road: "See it on the roadmap" } };
+
+  function render() {
+    const { D, L, esc, fmt, tag } = RM, l = L(), t = T[l];
+    const id = (location.hash || "#oyun").slice(1);
+    const cur = D.WIKI.find(w => w.id === id) || D.WIKI[0];
+    document.getElementById("wnav").innerHTML = Object.keys(D.GROUPS).map(g =>
+      `<h2>${esc(D.GROUPS[g][l])}</h2><ul>${D.WIKI.filter(w => w.group === g).map(w =>
+        `<li><a href="#${w.id}"${w === cur ? ' aria-current="page"' : ""}><span>${esc(w[l].t)}</span><i class="dot dot-${w.status}" title="${esc(D.STATUS[w.status][l])}"></i></a></li>`).join("")}</ul>`).join("");
+    const c = cur[l];
+    const body = c.body ? c.body
+      : `<div class="wiki-soon"><p>${t.soon}</p>${cur.eta ? `<p><strong>${t.eta}:</strong> ${fmt(cur.eta, true)}</p>` : ""}<a class="btn btn-ghost" href="yol-haritasi.html">${t.road}</a></div>`;
+    document.getElementById("wpage").innerHTML = `<header><h2>${esc(c.t)}</h2>${tag(cur.status)}</header><p class="wiki-sum">${esc(c.s)}</p>${body}`;
+  }
+  Site.init(EN);
+  Site.onLang(render);
+  window.addEventListener("hashchange", () => { render(); document.getElementById("wpage").focus({ preventScroll: true }); });
+  render();
+})();
+</script>
+</body>
+</html>
