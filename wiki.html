@@ -36,7 +36,7 @@
     <div class="page-head">
       <p class="eyebrow" data-i18n="eyebrow">Oyuncular ve testçiler için</p>
       <h1 class="section-title" data-i18n="title">Wiki</h1>
-      <p data-i18n="intro">Oyunun varacağı hâle göre kuruldu. Bir özellik test sürümüne girdiğinde sayfası yazılır; henüz gelmeyenler hedef tarihleriyle “yakında” olarak durur. Tarihlerin tamamı <a href="yol-haritasi.html">yol haritasında</a>.</p>
+      <p data-i18n="intro">Susumerion dünyasına dair bilmen gereken her şey. Yeni özellikler oyuna geldikçe sayfaları burada açılıyor; yoldakileri ve tarihlerini <a href="yol-haritasi.html">yol haritasında</a> görebilirsin.</p>
     </div>
     <div class="wiki">
       <nav class="wiki-nav" id="wnav" aria-label="Wiki"></nav>
@@ -60,12 +60,12 @@
   const EN = {
     navHome: "Home", navWiki: "Wiki", navRoad: "Roadmap", navTest: "Closed Test",
     eyebrow: "For players and testers", title: "Wiki",
-    intro: "Built around the game as it will be. When a feature enters a test build, its page is written; the rest wait as “coming soon” with target dates. All dates are on the <a href=\"yol-haritasi.html\">roadmap</a>.",
+    intro: "Everything you need to know about the world of Susumerion. Pages open here as new features arrive in the game; see what is on the way and when on the <a href=\"yol-haritasi.html\">roadmap</a>.",
     backTop: "Back to top ↑", docTitle: "Wiki · Susumerion: Cursed Tower",
     metaDesc: "Susumerion: Cursed Tower wiki: game systems, tester guide and upcoming features."
   };
-  const T = { tr: { soon: "Bu sayfa özellik test sürümüne girdiğinde yazılacak.", eta: "Hedef test sürümü", road: "Yol haritasında gör" },
-              en: { soon: "This page will be written when the feature enters a test build.", eta: "Target test build", road: "See it on the roadmap" } };
+  const T = { tr: { soon: "Bu özellik yolda! Test sürümüne geldiğinde burada ayrıntılarıyla anlatacağız.", eta: "Hedef test sürümü", road: "Yol haritasında gör" },
+              en: { soon: "This feature is on its way! We'll cover it here in detail when it arrives in a test build.", eta: "Target test build", road: "See it on the roadmap" } };
 
   function render() {
     const { D, L, esc, fmt, tag } = RM, l = L(), t = T[l];
